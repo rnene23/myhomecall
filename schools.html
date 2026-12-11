@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* Refreshing a page always starts at the top; links to a section and the Back button still work as normal */
+(function(){
+  var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(!n||n.type!=='reload')return;
+  history.scrollRestoration='manual';
+  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+  var moved=false,top=function(){if(!moved)scrollTo({top:0,left:0,behavior:'instant'})};
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,passive:true})});
+  document.addEventListener('DOMContentLoaded',top);
+  addEventListener('load',function(){top();requestAnimationFrame(top);setTimeout(top,150)});
+  addEventListener('pagehide',function(){history.scrollRestoration='auto'});
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phone Free Schools – For Parents</title>
@@ -57,18 +71,18 @@
 <section class="sec">
   <div class="wrap split">
     <div class="reveal">
-      <div class="kicker">Everyday moments</div>
+      <span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5.600"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-width="2.600" d="M12 1.800v1.400M12 20.800v1.400M1.800 12h1.400M20.800 12h1.400M4.800 4.800l1 1M18.200 18.200l1 1M4.800 19.200l1-1M18.200 5.800l1-1"/></svg></span>Everyday moments</span>
       <h2>Built for everyday <span class="grad">school moments.</span></h2>
       <p>Sometimes children simply need a safe and practical way to contact home: a forgotten kit, a change to pick-up, a club that finishes early.</p>
       <ul class="ticks"><li>No personal phone needed during the school day</li><li>Pre-written messages keep it quick and calm</li><li>Parents stay reassured, policies stay intact</li></ul>
     </div>
-    <div class="frame contain reveal" style="transition-delay:.12s"><img src="https://myhomecall.com/wp-content/uploads/2026/03/image-102.png" alt="Built for everyday school moments"></div>
+    <div class="reveal" style="transition-delay:.12s"><div class="frame contain tilt"><img src="https://myhomecall.com/wp-content/uploads/2026/03/image-102.png" alt="Built for everyday school moments"></div></div>
   </div>
 </section>
 
 <section class="sec how" id="how">
   <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">How it works</div><h2>Three steps to <span class="grad">peace of mind.</span></h2></div>
+    <div class="sec-head reveal"><span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4.5" y="1" width="15" height="22" rx="3.6"/><path fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M8.4 12.2l2.6 2.6 4.7-5.2"/></svg></span>How it works</span><h2>Three steps to <span class="grad">peace of mind.</span></h2></div>
     <div class="steps3">
       <div class="step reveal"><img src="https://myhomecall.com/wp-content/uploads/2026/03/hugeicons_user-account.png" alt="" style="height:44px"><h3>You set up the account</h3><p>Download the app, create your child's profile and choose their trusted contacts.</p></div>
       <div class="step reveal" style="transition-delay:.12s"><img src="https://myhomecall.com/wp-content/uploads/2026/03/Biometrically-Secure.svg" alt="" style="height:44px"><h3>Your child identifies themselves</h3><p>They enter their name and a quick face scan confirms it's them. No password needed.</p></div>
@@ -92,9 +106,9 @@
 <section class="sec dark-sec">
   <div class="blobs"><span></span><span></span><span></span></div>
   <div class="wrap split">
-    <div class="frame reveal" data-tone="natural"><img src="https://myhomecall.com/wp-content/uploads/2026/05/Skrull-girl-with-my-Home-Call-image-.jpg" alt="Pupil using My Home Call"></div>
+    <div class="reveal"><div class="frame tilt" data-tone="natural"><img src="https://myhomecall.com/wp-content/uploads/2026/05/Skrull-girl-with-my-Home-Call-image-.jpg" alt="Pupil using My Home Call"></div></div>
     <div class="reveal" style="transition-delay:.12s">
-      <div class="kicker">Safety</div>
+      <span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l9 3.8v6.5c0 5.5-3.9 9.5-9 10.7-5.1-1.2-9-5.2-9-10.7V5.3z"/><path fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M8 12l2.9 2.9L16 9.4"/></svg></span>Safety</span>
       <h2>Safe, secure, and designed for schools.</h2>
       <ul class="ticks"><li>Pre-written messages only</li><li>Encrypted contact routing</li><li>No app needed on the borrowed device</li></ul>
     </div>
@@ -103,9 +117,9 @@
 
 <section class="sec">
   <div class="wrap split rev">
-    <div class="frame contain reveal"><img src="https://myhomecall.com/wp-content/uploads/2026/03/Frame-116-2.png" alt="Useful beyond school too"></div>
+    <div class="reveal"><div class="frame contain tilt"><img src="https://myhomecall.com/wp-content/uploads/2026/03/Frame-116-2.png" alt="Useful beyond school too"></div></div>
     <div class="reveal" style="transition-delay:.12s">
-      <div class="kicker">Beyond the school gates</div>
+      <span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.500 2h9L23 22H1z"/><path fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M12 5.500v1.800M12 11v2.200M12 17v2.500"/></svg></span>Beyond the school gates</span>
       <h2>Useful beyond <span class="grad">school too.</span></h2>
       <p>Although My Home Call is designed to support phone free schools, it also gives families extra reassurance outside the classroom.</p>
       <p>Even if your child has their own phone, there are times when it may be flat, forgotten, lost, or stolen. My Home Call allows them to contact home securely from any available borrowed device.</p>

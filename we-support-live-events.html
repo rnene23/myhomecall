@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* Refreshing a page always starts at the top; links to a section and the Back button still work as normal */
+(function(){
+  var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(!n||n.type!=='reload')return;
+  history.scrollRestoration='manual';
+  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+  var moved=false,top=function(){if(!moved)scrollTo({top:0,left:0,behavior:'instant'})};
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,passive:true})});
+  document.addEventListener('DOMContentLoaded',top);
+  addEventListener('load',function(){top();requestAnimationFrame(top);setTimeout(top,150)});
+  addEventListener('pagehide',function(){history.scrollRestoration='auto'});
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live Events & Festival Safety</title>
@@ -41,7 +55,7 @@
   <div class="blobs"><span></span><span></span><span></span></div>
   <div class="wrap phero-grid">
     <div>
-      <span class="eyebrow fade-up"><span class="dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg></span>Live events</span>
+      <span class="eyebrow fade-up"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M7.500 2.500v4M16.500 2.500v4"/><rect x="2.500" y="4" width="19" height="18.500" rx="3.200"/><path fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M7.800 13.600l2.900 2.900 5.500-5.700"/></svg></span>Live events</span>
       <h1><span class="line"><span>A better way to</span></span><span class="line"><span class="grad">reconnect separated guests.</span></span></h1>
       <p class="lede fade-up d2">My Home Call helps live events reduce pressure on welfare, stewarding and security teams by giving attendees a secure, self-service way to reconnect when phones fail, batteries die, signal drops, or groups get separated.</p>
       <div class="ctas fade-up d3"><a class="btn" href="contact.html">Talk to us about your event<span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
@@ -61,9 +75,9 @@
 
 <section class="sec">
   <div class="wrap split">
-    <div class="frame contain reveal"><img src="https://myhomecall.com/wp-content/uploads/2026/09/Group-99.png" alt="The challenge"></div>
+    <div class="reveal"><div class="frame contain tilt"><img src="https://myhomecall.com/wp-content/uploads/2026/09/Group-99.png" alt="The challenge"></div></div>
     <div class="reveal" style="transition-delay:.12s">
-      <div class="kicker">The challenge</div>
+      <span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="8.500"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-width="3.800" d="M16 16l5.200 5.200"/><path fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M6 10a4 4 0 0 1 4-4"/></svg></span>The challenge</span>
       <h2>Festival safety is tested most <span class="grad">when guests get separated.</span></h2>
       <p>At live events, that's an everyday reality.</p>
       <p>Flat batteries, lost phones, overloaded networks and large moving crowds can quickly turn a simple separation into a welfare issue, a security issue, or a poor guest experience.</p>
@@ -74,7 +88,7 @@
 
 <section class="sec how">
   <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">How it works</div><h2>Four steps <span class="grad">back to their group.</span></h2></div>
+    <div class="sec-head reveal"><span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4.5" y="1" width="15" height="22" rx="3.6"/><path fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M8.4 12.2l2.6 2.6 4.7-5.2"/></svg></span>How it works</span><h2>Four steps <span class="grad">back to their group.</span></h2></div>
     <div class="steps3 four">
       <div class="step reveal"><h3>Find a device</h3><p>The attendee borrows a smartphone from a friend, a steward or another guest.</p></div>
       <div class="step reveal" style="transition-delay:.1s"><h3>Identify me</h3><p>They enter their name and a quick face scan confirms who they are.</p></div>
@@ -87,7 +101,7 @@
 <section class="sec dark-sec">
   <div class="blobs"><span></span><span></span><span></span></div>
   <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">For event teams</div><h2>Less pressure on your welfare teams.</h2></div>
+    <div class="sec-head reveal"><span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M7.500 2.500v4M16.500 2.500v4"/><rect x="2.500" y="4" width="19" height="18.500" rx="3.200"/><path fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M7.800 13.600l2.900 2.900 5.500-5.700"/></svg></span>For event teams</span><h2>Less pressure on your welfare teams.</h2></div>
     <div class="grid3" data-stagger>
       <article class="card"><h3>Welfare</h3><p>Fewer separated guests waiting at the welfare tent with no way to reach their group.</p></article>
       <article class="card"><h3>Stewarding &amp; security</h3><p>A self-service route to reconnect, so staff can focus on the crowd.</p></article>

@@ -225,3 +225,38 @@
     }
   }
 })();
+
+/* ---------- who it's for: photo and words change together ---------- */
+(() => {
+  const box = document.querySelector('.wf');
+  if (!box) return;
+  const lays = [...box.querySelectorAll('.wf-lay')], tabs = [...box.querySelectorAll('.wf-tabs button')];
+  const pics = box.querySelector('.wf-pics'), [prev, next] = box.querySelectorAll('.wf-nav button'), n = tabs.length;
+  let at = 0, x0 = null;
+  const show = k => {
+    at = (k + n) % n;
+    lays.forEach(l => [...l.children].forEach((c, i) => {
+      c.classList.toggle('on', i === at);
+      c.setAttribute('aria-hidden', i === at ? 'false' : 'true');
+    }));
+    tabs.forEach((t, i) => { t.classList.toggle('on', i === at); t.setAttribute('aria-pressed', i === at); });
+  };
+  /* once someone chooses a slide, it stops moving by itself */
+  const pick = k => { box.classList.remove('wf-auto'); show(k); };
+  tabs.forEach((t, i) => t.addEventListener('click', () => pick(i)));
+  prev.addEventListener('click', () => pick(at - 1));
+  next.addEventListener('click', () => pick(at + 1));
+  pics.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  addEventListener('pointerup', e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) pick(at + (dx < 0 ? 1 : -1));
+  });
+  addEventListener('pointercancel', () => { x0 = null; });
+  box.addEventListener('animationend', e => { if (e.animationName === 'wfbar') show(at + 1); });
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches && 'IntersectionObserver' in window) {
+    box.classList.add('wf-auto', 'wf-off');
+    new IntersectionObserver(es => es.forEach(e => box.classList.toggle('wf-off', !e.isIntersecting)), { threshold: .3 }).observe(box);
+  }
+  show(0);
+})();

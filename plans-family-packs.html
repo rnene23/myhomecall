@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* Refreshing a page always starts at the top; links to a section and the Back button still work as normal */
+(function(){
+  var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(!n||n.type!=='reload')return;
+  history.scrollRestoration='manual';
+  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+  var moved=false,top=function(){if(!moved)scrollTo({top:0,left:0,behavior:'instant'})};
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,passive:true})});
+  document.addEventListener('DOMContentLoaded',top);
+  addEventListener('load',function(){top();requestAnimationFrame(top);setTimeout(top,150)});
+  addEventListener('pagehide',function(){history.scrollRestoration='auto'});
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plans & Family Packs – From £5.95 a year</title>

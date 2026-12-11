@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* Refreshing a page always starts at the top; links to a section and the Back button still work as normal */
+(function(){
+  var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(!n||n.type!=='reload')return;
+  history.scrollRestoration='manual';
+  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+  var moved=false,top=function(){if(!moved)scrollTo({top:0,left:0,behavior:'instant'})};
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,passive:true})});
+  document.addEventListener('DOMContentLoaded',top);
+  addEventListener('load',function(){top();requestAnimationFrame(top);setTimeout(top,150)});
+  addEventListener('pagehide',function(){history.scrollRestoration='auto'});
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact us</title>
@@ -41,7 +55,7 @@
   <div class="blobs"><span></span><span></span><span></span></div>
   <div class="wrap contact-grid">
     <div>
-      <span class="eyebrow fade-up"><span class="dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6.5L21 7"/></svg></span>Contact</span>
+      <span class="eyebrow fade-up"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1.500" y="4" width="21" height="16" rx="3"/><path fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 8.500l7 5.200 7-5.200"/></svg></span>Contact</span>
       <h1><span class="line"><span>Let's</span></span><span class="line"><span class="grad">talk.</span></span></h1>
       <p class="lede fade-up d2">Whether you're an individual looking for information, a school exploring My Home Call, or a business interested in working with us, we'd love to hear from you.</p>
       <p class="lede fade-up d2">Have a question, an idea or a partnership opportunity? Complete the form and we'll get back to you as soon as possible.</p>

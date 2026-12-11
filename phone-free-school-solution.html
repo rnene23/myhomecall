@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* Refreshing a page always starts at the top; links to a section and the Back button still work as normal */
+(function(){
+  var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(!n||n.type!=='reload')return;
+  history.scrollRestoration='manual';
+  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+  var moved=false,top=function(){if(!moved)scrollTo({top:0,left:0,behavior:'instant'})};
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,passive:true})});
+  document.addEventListener('DOMContentLoaded',top);
+  addEventListener('load',function(){top();requestAnimationFrame(top);setTimeout(top,150)});
+  addEventListener('pagehide',function(){history.scrollRestoration='auto'});
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Missing Piece of a Phone Free School</title>
@@ -72,7 +86,7 @@
 
 <section class="sec how" id="how">
   <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">How it works</div><h2>A secure kiosk <span class="grad">that does one job.</span></h2></div>
+    <div class="sec-head reveal"><span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4.5" y="1" width="15" height="22" rx="3.6"/><path fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M8.4 12.2l2.6 2.6 4.7-5.2"/></svg></span>How it works</span><h2>A secure kiosk <span class="grad">that does one job.</span></h2></div>
     <div class="steps3">
       <div class="step reveal"><h3>The parent sets up the account</h3><p>A parent or guardian creates the child's profile in the app and chooses the trusted contacts.</p></div>
       <div class="step reveal" style="transition-delay:.12s"><h3>The pupil identifies at the kiosk</h3><p>They enter their name and complete a quick facial scan. No password, no number to remember.</p></div>
@@ -84,7 +98,7 @@
 <section class="sec dark-sec">
   <div class="blobs"><span></span><span></span><span></span></div>
   <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">Safeguarding</div><h2>Built so it cannot be misused, and so it is not your data to hold.</h2><p>The kiosk is locked down to one job. The school provides a location and a wifi connection, and nothing more. My Home Call runs the system end to end.</p></div>
+    <div class="sec-head reveal"><span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l9 3.8v6.5c0 5.5-3.9 9.5-9 10.7-5.1-1.2-9-5.2-9-10.7V5.3z"/><path fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M8 12l2.9 2.9L16 9.4"/></svg></span>Safeguarding</span><h2>Built so it cannot be misused, and so it is not your data to hold.</h2><p>The kiosk is locked down to one job. The school provides a location and a wifi connection, and nothing more. My Home Call runs the system end to end.</p></div>
     <div class="grid4" data-stagger>
       <article class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4.5z"/><path d="M8 8.5h8M8 12h5"/></svg></div><p>Pre-written messages only. No free text conversation.</p></article>
       <article class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 10.5A9 9 0 1 0 12 21M3.6 9h11.5M3.6 15H12M12 3c-5 5-5 13 0 18M12 3c1.7 1.7 2.8 3.7 3.4 6M16 16l5 5M21 16l-5 5"/></svg></div><p>No browsing, no social media, no access to anything but the app.</p></article>
@@ -100,9 +114,9 @@
 
 <section class="sec">
   <div class="wrap split">
-    <div class="frame contain reveal"><img src="https://myhomecall.com/wp-content/uploads/2026/08/privacy.png" alt="A phone free policy you can implement and defend"></div>
+    <div class="reveal"><div class="frame contain tilt"><img src="https://myhomecall.com/wp-content/uploads/2026/08/privacy.png" alt="A phone free policy you can implement and defend"></div></div>
     <div class="reveal" style="transition-delay:.12s">
-      <div class="kicker">Policy</div>
+      <span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.900 5.800C8.600 4.200 5.500 3.500 1.500 3.500v15.800c4 0 7.100.6 9.400 2.200zM13.100 5.800c2.300-1.600 5.400-2.300 9.400-2.300v15.800c-4 0-7.100.6-9.400 2.200z"/></svg></span>Policy</span>
       <h2>A phone free policy you can <span class="grad">implement and defend.</span></h2>
       <p>My Home Call is the piece that lets a school hold the line, because families know their child always has a controlled way to reach a trusted contact, in and out of school.</p>
       <p>The <b>Children's Wellbeing and Schools Act 2026, Section 36</b>, brings phone free practice into statute, and Ofsted is assessing how schools implement it from September 2026. My Home Call gives you a clean answer to the question inspectors and parents both ask: how does a child reach home when the phone is away?</p>
@@ -112,9 +126,9 @@
 
 <section class="sec">
   <div class="wrap split rev">
-    <div class="frame reveal" data-tone="none"><img src="https://myhomecall.com/wp-content/uploads/2026/08/image-102-1.png" alt="Phone storage and kiosk"></div>
+    <div class="reveal"><div class="frame tilt" data-tone="none"><img src="https://myhomecall.com/wp-content/uploads/2026/08/image-102-1.png" alt="Phone storage and kiosk"></div></div>
     <div class="reveal" style="transition-delay:.12s">
-      <div class="kicker">Storage</div>
+      <span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.5" y="10" width="17" height="12" rx="3"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M7.8 11V7.3a4.2 4.2 0 0 1 8.4 0V11"/><path fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M12 14.8v2.6"/></svg></span>Storage</span>
       <h2>Store the phones <span class="grad">however works for you.</span></h2>
       <p>My Home Call works alongside whatever storage you already use: pouches, lockers or a classroom wallet. If your pouches are working, keep them and add the kiosk.</p>
       <p>Still choosing? We recommend lockers. A locker is fixed to the wall: it can't be forgotten, lost or left on a bus, and nothing needs reordering each September.</p>

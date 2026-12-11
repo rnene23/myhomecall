@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* Refreshing a page always starts at the top; links to a section and the Back button still work as normal */
+(function(){
+  var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(!n||n.type!=='reload')return;
+  history.scrollRestoration='manual';
+  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+  var moved=false,top=function(){if(!moved)scrollTo({top:0,left:0,behavior:'instant'})};
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,passive:true})});
+  document.addEventListener('DOMContentLoaded',top);
+  addEventListener('load',function(){top();requestAnimationFrame(top);setTimeout(top,150)});
+  addEventListener('pagehide',function(){history.scrollRestoration='auto'});
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phone Lockers for Schools – £0 cost, 15% back</title>
@@ -57,7 +71,7 @@
 
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">The problem with pouches</div><h2>Pouches are a consumable. <span class="grad">The order never quite stops.</span></h2><p>A pouch is issued to a pupil, carried by that pupil, and leaves with that pupil.</p></div>
+    <div class="sec-head reveal"><span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M4 11a8.200 8.200 0 0 1 13.600-4.800M20 13a8.200 8.200 0 0 1-13.600 4.800"/><path d="M21.800 2v8.400h-8.400zM2.200 22v-8.400h8.400z"/></svg></span>The problem with pouches</span><h2>Pouches are a consumable. <span class="grad">The order never quite stops.</span></h2><p>A pouch is issued to a pupil, carried by that pupil, and leaves with that pupil.</p></div>
     <div class="grid3" data-stagger>
       <article class="card"><div class="kicker">Every September</div><p>The new Year 7 intake needs a pouch. That order goes in again every year the policy runs.</p></article>
       <article class="card"><div class="kicker">Every term</div><p>Pouches get lost, damaged or never handed back. Replacements are bought through the year, not just in September.</p></article>
@@ -105,7 +119,7 @@
 
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">The model</div><h2>The school pays nothing. <span class="grad">The school gets paid.</span></h2><p>Our revenue comes from families who take a locker. 15% of it comes back to you as an annual cash payment. Not a discount, not a credit note: cash, spent however the school decides.</p></div>
+    <div class="sec-head reveal"><span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1.500" y="4" width="21" height="16" rx="3"/><path fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" stroke-linecap="butt" d="M1.500 10h21"/><path fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M6 15.500h3"/></svg></span>The model</span><h2>The school pays nothing. <span class="grad">The school gets paid.</span></h2><p>Our revenue comes from families who take a locker. 15% of it comes back to you as an annual cash payment. Not a discount, not a credit note: cash, spent however the school decides.</p></div>
     <div class="steps3 four">
       <div class="step reveal"><h3>We pay for the hardware</h3><p>Lockers, kiosks, installation, remote management and support. One agreement, not a purchase order.</p></div>
       <div class="step reveal" style="transition-delay:.1s"><h3>Families take a locker</h3><p>Each includes a full My Home Call account with up to four trusted contacts. We handle billing.</p></div>

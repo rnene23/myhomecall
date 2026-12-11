@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* Refreshing a page always starts at the top; links to a section and the Back button still work as normal */
+(function(){
+  var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(!n||n.type!=='reload')return;
+  history.scrollRestoration='manual';
+  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+  var moved=false,top=function(){if(!moved)scrollTo({top:0,left:0,behavior:'instant'})};
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,passive:true})});
+  document.addEventListener('DOMContentLoaded',top);
+  addEventListener('load',function(){top();requestAnimationFrame(top);setTimeout(top,150)});
+  addEventListener('pagehide',function(){history.scrollRestoration='auto'});
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mobile Phones in Primary Schools</title>
@@ -54,13 +68,13 @@
 <section class="sec">
   <div class="wrap split">
     <div class="reveal">
-      <div class="kicker">For families</div>
+      <span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="6.4" r="4"/><path d="M.8 20.5c0-5.2 2.8-8.3 7.2-8.3s7.2 3.1 7.2 8.3z"/><circle cx="17.8" cy="8" r="3"/><path d="M17.2 20.5h6c0-5-2-7.8-5.4-7.8-.9 0-1.7.2-2.4.5 1.2 1.9 1.8 4.3 1.8 7.3z"/></svg></span>For families</span>
       <h2>A practical option <span class="grad">to share with families.</span></h2>
       <p>When mobile phones come up in conversations with parents, being able to contact home is often part of the discussion.</p>
       <p>Children who don't have a phone can use My Home Call to reach their saved trusted contact. For those who do, it provides a backup if their phone is flat, lost or stolen.</p>
       <p>Parents set up the account beforehand and practise with their child. When needed, the child borrows an internet-connected smartphone with the owner's permission.</p>
     </div>
-    <div class="frame contain reveal" style="transition-delay:.12s"><img src="https://myhomecall.com/wp-content/uploads/2026/11/MHC_Name_Face_Connect_No_Logo.png" alt="Enter your name, verify your face, then call or message your saved trusted contact"></div>
+    <div class="reveal" style="transition-delay:.12s"><div class="frame contain tilt"><img src="https://myhomecall.com/wp-content/uploads/2026/11/MHC_Name_Face_Connect_No_Logo.png" alt="Enter your name, verify your face, then call or message your saved trusted contact"></div></div>
   </div>
 </section>
 
@@ -68,18 +82,18 @@
   <div class="blobs"><span></span><span></span><span></span></div>
   <div class="wrap split">
     <div class="reveal">
-      <div class="kicker">Your website</div>
+      <span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 22.500V4.500a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v18z"/><path fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M9 7.200h.01M15 7.200h.01M9 12.200h.01M15 12.200h.01M12 22v-4"/></svg></span>Your website</span>
       <h2>Your school website. <span class="grad">A familiar place to start.</span></h2>
       <p>Adding a branded <b style="color:var(--yellow)">Identify Me</b> button to your school website gives registered children a route to My Home Call through a website they already know.</p>
       <p>They open your website on the borrowed smartphone, tap Identify Me, enter their name and scan their face. Then they can call or send a pre-written message to their saved trusted contact.</p>
     </div>
-    <div class="frame contain reveal" style="transition-delay:.12s;background:#fff"><img src="https://myhomecall.com/wp-content/uploads/2026/11/MHC_School_Website_Header_Example.png" alt="Example primary school website with a yellow Identify Me button in its header"></div>
+    <div class="reveal" style="transition-delay:.12s"><div class="frame contain tilt" style="background:#fff"><img src="https://myhomecall.com/wp-content/uploads/2026/11/MHC_School_Website_Header_Example.png" alt="Example primary school website with a yellow Identify Me button in its header"></div></div>
   </div>
 </section>
 
 <section class="sec how">
   <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">Getting started</div><h2>Three simple steps for <span class="grad">your school community.</span></h2></div>
+    <div class="sec-head reveal"><span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.6 12.6C9.6 6.4 14 2 22 2c0 8-4.4 12.4-10.6 13.4z"/><path d="M8.6 7.8H6.2L2 12.4h5.4zM16.2 15.4v2.4L11.6 22v-5.4zM6.2 15C3.4 15.8 2 22 2 22s6.2-1.4 7-4.2z"/><circle cx="15.8" cy="8.2" r="2.1" fill="var(--mint)"/></svg></span>Getting started</span><h2>Three simple steps for <span class="grad">your school community.</span></h2></div>
     <div class="steps3">
       <div class="step reveal"><h3>Add the button</h3><p>We provide the branded Identify Me button and instructions for your website administrator or provider.</p></div>
       <div class="step reveal" style="transition-delay:.12s"><h3>Share with parents</h3><p>Use the information we provide in your newsletter, school app or parent emails to explain the service.</p></div>

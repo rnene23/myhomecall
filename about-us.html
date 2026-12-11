@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* Refreshing a page always starts at the top; links to a section and the Back button still work as normal */
+(function(){
+  var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(!n||n.type!=='reload')return;
+  history.scrollRestoration='manual';
+  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+  var moved=false,top=function(){if(!moved)scrollTo({top:0,left:0,behavior:'instant'})};
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,passive:true})});
+  document.addEventListener('DOMContentLoaded',top);
+  addEventListener('load',function(){top();requestAnimationFrame(top);setTimeout(top,150)});
+  addEventListener('pagehide',function(){history.scrollRestoration='auto'});
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About us</title>
@@ -54,9 +68,9 @@
 
 <section class="sec">
   <div class="wrap split">
-    <div class="frame reveal" data-tone="natural"><img data-parallax src="https://myhomecall.com/wp-content/uploads/2026/04/pensive-customer-thinking-special-offer-1.png" alt="Person thinking"></div>
+    <div class="reveal"><div class="frame tilt" data-tone="natural"><img data-parallax src="https://myhomecall.com/wp-content/uploads/2026/04/pensive-customer-thinking-special-offer-1.png" alt="Person thinking"></div></div>
     <div class="reveal" style="transition-delay:.12s">
-      <div class="kicker">Our journey</div>
+      <span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.500 2h9L23 22H1z"/><path fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M12 5.500v1.800M12 11v2.200M12 17v2.500"/></svg></span>Our journey</span>
       <h2>It began with a <span class="grad">simple question.</span></h2>
       <p>That moment of realisation led our two founders to begin building a solution.</p>
       <p>Over eight months, they worked closely with developers, advisors, and real life users to create My Home Call: a smart, secure, and life enhancing platform designed for modern living.</p>
@@ -68,18 +82,18 @@
   <div class="blobs"><span></span><span></span><span></span></div>
   <div class="wrap split">
     <div class="reveal">
-      <div class="kicker">What we do</div>
+      <span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 16.600v3.200a2.400 2.400 0 0 1-2.600 2.400A19.500 19.500 0 0 1 1.800 4.600 2.400 2.400 0 0 1 4.200 2h3.300a2 2 0 0 1 2 1.700c.15 1 .4 2 .75 3a2 2 0 0 1-.45 2.100L8.400 10.200a15 15 0 0 0 5.600 5.600l1.400-1.400a2 2 0 0 1 2.100-.45c1 .35 2 .6 3 .75a2 2 0 0 1 1.500 1.900z"/></svg></span>What we do</span>
       <h2>Any compatible device becomes <span class="grad">your lifeline.</span></h2>
       <p>Whether your phone is lost, flat or otherwise unavailable, your identity and trusted contacts can still be accessed, all securely protected behind your biometrics.</p>
       <p style="color:#fff;font-weight:600;font-size:20px">My Home Call has you covered.</p>
     </div>
-    <div class="frame contain reveal" style="transition-delay:.12s;background:rgba(255,255,255,.06)"><img src="https://myhomecall.com/wp-content/uploads/2026/04/WhatWeDo.png" alt="What we do"></div>
+    <div class="reveal" style="transition-delay:.12s"><div class="frame contain tilt" style="background:rgba(255,255,255,.06)"><img src="https://myhomecall.com/wp-content/uploads/2026/04/WhatWeDo.png" alt="What we do"></div></div>
   </div>
 </section>
 
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">Who we're here for</div><h2>Built for people <span class="grad">on the move.</span></h2></div>
+    <div class="sec-head reveal"><span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="6.4" r="4"/><path d="M.8 20.5c0-5.2 2.8-8.3 7.2-8.3s7.2 3.1 7.2 8.3z"/><circle cx="17.8" cy="8" r="3"/><path d="M17.2 20.5h6c0-5-2-7.8-5.4-7.8-.9 0-1.7.2-2.4.5 1.2 1.9 1.8 4.3 1.8 7.3z"/></svg></span>Who we're here for</span><h2>Built for people <span class="grad">on the move.</span></h2></div>
     <div class="grid3" data-stagger>
       <div class="pcard" data-tone="warm"><img src="https://myhomecall.com/wp-content/uploads/2026/04/image-107-7.png" alt="Students"><div class="cap">Students</div></div>
       <div class="pcard" data-tone="natural"><img src="https://myhomecall.com/wp-content/uploads/2026/04/image-107-8.png" alt="Teenagers"><div class="cap">Teenagers</div></div>
@@ -90,9 +104,9 @@
 
 <section class="sec how">
   <div class="wrap split rev">
-    <div class="frame contain reveal"><img src="https://myhomecall.com/wp-content/uploads/2026/04/dartboard-with-arrow-increasing-bar-graph-enhance-setup-business-objective-target-goal-concept-by-3d-render-copy-1.png" alt="Our goal"></div>
+    <div class="reveal"><div class="frame contain tilt"><img src="https://myhomecall.com/wp-content/uploads/2026/04/dartboard-with-arrow-increasing-bar-graph-enhance-setup-business-objective-target-goal-concept-by-3d-render-copy-1.png" alt="Our goal"></div></div>
     <div class="reveal" style="transition-delay:.12s">
-      <div class="kicker">Our goal</div>
+      <span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.6 12.6C9.6 6.4 14 2 22 2c0 8-4.4 12.4-10.6 13.4z"/><path d="M8.6 7.8H6.2L2 12.4h5.4zM16.2 15.4v2.4L11.6 22v-5.4zM6.2 15C3.4 15.8 2 22 2 22s6.2-1.4 7-4.2z"/><circle cx="15.8" cy="8.2" r="2.1" fill="var(--mint)"/></svg></span>Our goal</span>
       <h2>More confident. More connected. <span class="grad">More protected.</span></h2>
       <p>Our goal is to provide a practical, everyday tool that makes people feel more confident, more connected, and more protected.</p>
       <p>Our app is live, and available to download on both iOS and Android. We're actively collaborating with schools, universities, local organisations, and families to make My Home Call a trusted part of everyday life.</p>

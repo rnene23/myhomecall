@@ -97,6 +97,20 @@ const footer = () => `
 const page = (meta, body, file) => `<!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* Refreshing a page always starts at the top; links to a section and the Back button still work as normal */
+(function(){
+  var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(!n||n.type!=='reload')return;
+  history.scrollRestoration='manual';
+  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+  var moved=false,top=function(){if(!moved)scrollTo({top:0,left:0,behavior:'instant'})};
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,passive:true})});
+  document.addEventListener('DOMContentLoaded',top);
+  addEventListener('load',function(){top();requestAnimationFrame(top);setTimeout(top,150)});
+  addEventListener('pagehide',function(){history.scrollRestoration='auto'});
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${meta.title}</title>
@@ -165,7 +179,35 @@ const ICONS = {
   graduate: '<path d="M12 4L1.5 9.5 12 15l10.5-5.5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22.5 9.5V15"/>',
   heart: '<path d="M12 20.5S3 15 3 8.8a4.8 4.8 0 0 1 9-2.3 4.8 4.8 0 0 1 9 2.3c0 6.2-9 11.7-9 11.7z"/>',
 };
+// Solid icons for the small section badges, used automatically at size 12: {{icon:name:12}}
+const CUT = 'fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"';
+const BAR = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"';
+const SOLID = {
+  shield: `<path d="M12 1.5l9 3.8v6.5c0 5.5-3.9 9.5-9 10.7-5.1-1.2-9-5.2-9-10.7V5.3z"/><path ${CUT} d="M8 12l2.9 2.9L16 9.4"/>`,
+  heart: '<path d="M12 21.5S2 15.8 2 8.8a5.5 5.5 0 0 1 10-3.2 5.5 5.5 0 0 1 10 3.2c0 7-10 12.7-10 12.7z"/>',
+  lock: `<rect x="3.5" y="10" width="17" height="12" rx="3"/><path ${BAR} d="M7.8 11V7.3a4.2 4.2 0 0 1 8.4 0V11"/><path ${CUT} d="M12 14.8v2.6"/>`,
+  mobileCheck: `<rect x="4.5" y="1" width="15" height="22" rx="3.6"/><path ${CUT} d="M8.4 12.2l2.6 2.6 4.7-5.2"/>`,
+  rocket: `<path d="M8.6 12.6C9.6 6.4 14 2 22 2c0 8-4.4 12.4-10.6 13.4z"/><path d="M8.6 7.8H6.2L2 12.4h5.4zM16.2 15.4v2.4L11.6 22v-5.4zM6.2 15C3.4 15.8 2 22 2 22s6.2-1.4 7-4.2z"/><circle cx="15.8" cy="8.2" r="2.1" fill="var(--mint)"/>`,
+  family: '<circle cx="8" cy="6.4" r="4"/><path d="M.8 20.5c0-5.2 2.8-8.3 7.2-8.3s7.2 3.1 7.2 8.3z"/><circle cx="17.8" cy="8" r="3"/><path d="M17.2 20.5h6c0-5-2-7.8-5.4-7.8-.9 0-1.7.2-2.4.5 1.2 1.9 1.8 4.3 1.8 7.3z"/>',
+  pin: '<path fill-rule="evenodd" d="M12 23s8.5-7.2 8.5-13.8a8.5 8.5 0 0 0-17 0C3.5 15.800 12 23 12 23zm0-10.600a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400z"/>',
+  card: `<rect x="1.500" y="4" width="21" height="16" rx="3"/><path ${CUT} stroke-linecap="butt" d="M1.500 10h21"/><path ${CUT} d="M6 15.500h3"/>`,
+  mail: `<rect x="1.500" y="4" width="21" height="16" rx="3"/><path ${CUT} d="M5 8.500l7 5.200 7-5.200"/>`,
+  calendar: `<path ${BAR} d="M7.500 2.500v4M16.500 2.500v4"/><rect x="2.500" y="4" width="19" height="18.500" rx="3.200"/><path ${CUT} d="M7.800 13.600l2.900 2.900 5.500-5.700"/>`,
+  briefcase: `<path ${BAR} stroke-width="2.600" d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><rect x="1.500" y="6.500" width="21" height="15" rx="3"/><path ${CUT} stroke-linecap="butt" d="M1.500 13.500h21"/>`,
+  building: `<path d="M4 22.500V4.500a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v18z"/><path ${CUT} d="M9 7.200h.01M15 7.200h.01M9 12.200h.01M15 12.200h.01M12 22v-4"/>`,
+  contacts: `<path ${BAR} stroke-width="2.600" d="M2.500 7.500h3M2.500 16.500h3"/><rect x="4" y="1.500" width="17.500" height="21" rx="3.200"/><g fill="var(--mint)"><circle cx="12.800" cy="9" r="2.700"/><path d="M7.800 17.800c0-3 2-4.800 5-4.800s5 1.800 5 4.800z"/></g>`,
+  phone: '<path d="M22 16.600v3.200a2.400 2.400 0 0 1-2.600 2.400A19.500 19.500 0 0 1 1.800 4.600 2.400 2.400 0 0 1 4.200 2h3.300a2 2 0 0 1 2 1.700c.15 1 .4 2 .75 3a2 2 0 0 1-.45 2.100L8.400 10.200a15 15 0 0 0 5.600 5.600l1.400-1.400a2 2 0 0 1 2.100-.45c1 .35 2 .6 3 .75a2 2 0 0 1 1.500 1.900z"/>',
+  plane: `<path d="M22.500 1.500L14.800 22.500l-4.600-8.700L1.500 9.200z"/><path ${CUT} stroke-width="1.900" d="M10.800 13.200l5.200-5.200"/>`,
+  refresh: `<path ${BAR} d="M4 11a8.200 8.200 0 0 1 13.600-4.800M20 13a8.200 8.200 0 0 1-13.600 4.800"/><path d="M21.800 2v8.400h-8.400zM2.200 22v-8.400h8.400z"/>`,
+  road: `<path d="M7.500 2h9L23 22H1z"/><path ${CUT} d="M12 5.500v1.800M12 11v2.200M12 17v2.500"/>`,
+  search: `<circle cx="10" cy="10" r="8.500"/><path ${BAR} stroke-width="3.800" d="M16 16l5.200 5.200"/><path ${CUT} d="M6 10a4 4 0 0 1 4-4"/>`,
+  sun: `<circle cx="12" cy="12" r="5.600"/><path ${BAR} stroke-width="2.600" d="M12 1.800v1.400M12 20.800v1.400M1.800 12h1.400M20.800 12h1.400M4.800 4.800l1 1M18.200 18.200l1 1M4.800 19.200l1-1M18.200 5.800l1-1"/>`,
+  thumb: '<path d="M1.500 10.500h4.300V22H3.500a2 2 0 0 1-2-2zM7.800 10.300L11.600 1.800a3.400 3.400 0 0 1 3.400 3.400v3.600h5a2.600 2.600 0 0 1 2.600 3l-1.300 7.900A2.700 2.700 0 0 1 18.700 22H7.800z"/>',
+  book: '<path d="M10.900 5.800C8.600 4.200 5.500 3.500 1.500 3.500v15.800c4 0 7.100.6 9.400 2.200zM13.100 5.800c2.300-1.600 5.400-2.300 9.400-2.300v15.800c-4 0-7.100.6-9.400 2.200z"/>',
+  graduate: `<path d="M12 3L.5 9 12 15l11.500-6z"/><path d="M5 13.600v4C5 19.500 8.200 21 12 21s7-1.500 7-3.400v-4l-7 3.700z"/><path ${BAR} stroke-width="2" d="M22.300 9.500V16"/>`,
+};
 const icon = (name, size = 22) => {
+  if (size == 12 && SOLID[name]) return `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${SOLID[name]}</svg>`;
   if (!ICONS[name]) throw new Error("Unknown icon: " + name);
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 };
@@ -238,7 +280,7 @@ const stepsBlock = key => {
   ];
   return `<ol class="s3 vsteps" data-stagger>
     ${c.map(([h, p], i) => `<li class="s3-card${i === 0 ? " on" : ""}">
-      <div class="s3-num"><span class="tile">${i + 1}<svg viewBox="0 0 62 62" aria-hidden="true"><rect x="2" y="2" width="58" height="58" rx="19" pathLength="100"/></svg></span></div>
+      <div class="s3-num"><span class="tile">${i + 1}<svg viewBox="0 0 62 62" aria-hidden="true"><rect x="2" y="2" width="58" height="58" rx="29" pathLength="100"/></svg></span></div>
       <h3>${h}</h3>
       <p>${p}</p>
       <span class="vbar" aria-hidden="true"><i></i></span>

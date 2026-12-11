@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* Refreshing a page always starts at the top; links to a section and the Back button still work as normal */
+(function(){
+  var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(!n||n.type!=='reload')return;
+  history.scrollRestoration='manual';
+  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+  var moved=false,top=function(){if(!moved)scrollTo({top:0,left:0,behavior:'instant'})};
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,passive:true})});
+  document.addEventListener('DOMContentLoaded',top);
+  addEventListener('load',function(){top();requestAnimationFrame(top);setTimeout(top,150)});
+  addEventListener('pagehide',function(){history.scrollRestoration='auto'});
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Travel Safety – A way home from anywhere</title>
@@ -41,7 +55,7 @@
   <div class="blobs"><span></span><span></span><span></span></div>
   <div class="wrap phero-grid">
     <div>
-      <span class="eyebrow fade-up"><span class="dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5l-11 11M21.5 2.5l-7 19-4-8-8-4z"/></svg></span>Travel</span>
+      <span class="eyebrow fade-up"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.500 1.500L14.800 22.500l-4.600-8.700L1.500 9.200z"/><path fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" stroke-width="1.900" d="M10.800 13.200l5.200-5.200"/></svg></span>Travel</span>
       <h1><span class="line"><span>From Tokyo to</span></span><span class="line"><span>Tulum, your phone</span></span><span class="line"><span>is everything.</span></span><span class="line"><span class="grad">Until it's gone.</span></span></h1>
       <p class="lede fade-up d2">A flat battery. A pickpocket. A phone left in a taxi. In a place you don't know, losing your phone means losing every number and every way to say where you are.</p>
       <p class="lede fade-up d2">My Home Call gives you a way back to your people from any smartphone, using just your name and your face.</p>
@@ -57,7 +71,7 @@
 
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">Who it's for</div><h2>However you travel, <span class="grad">whoever you travel with.</span></h2><p>One simple safety net that fits every kind of trip.</p></div>
+    <div class="sec-head reveal"><span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="6.4" r="4"/><path d="M.8 20.5c0-5.2 2.8-8.3 7.2-8.3s7.2 3.1 7.2 8.3z"/><circle cx="17.8" cy="8" r="3"/><path d="M17.2 20.5h6c0-5-2-7.8-5.4-7.8-.9 0-1.7.2-2.4.5 1.2 1.9 1.8 4.3 1.8 7.3z"/></svg></span>Who it's for</span><h2>However you travel, <span class="grad">whoever you travel with.</span></h2><p>One simple safety net that fits every kind of trip.</p></div>
     <div class="grid3" data-stagger>
       <article class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="6" r="2.8"/><circle cx="17" cy="6" r="2.8"/><circle cx="12" cy="13.5" r="2"/><path d="M2.5 18v-2A4.5 4.5 0 0 1 7 11.5M21.5 18v-2a4.5 4.5 0 0 0-4.5-4.5M8 21a4 4 0 0 1 8 0"/></svg></div><h3>Families with kids</h3><p>Theme parks, busy airports, crowded beaches. If your child gets separated from you, or doesn't have a phone of their own, they can still reach you from any smartphone.</p></article>
       <article class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0zM12 12v9M6 21h12M12 3c-2.5 2-4 5-4 9M12 3c2.5 2 4 5 4 9"/></svg></div><h3>First holiday away</h3><p>Their first trip away with friends is a big moment, for them and for you. If their phone is flat or lost, they've still got a simple way to reach home from any smartphone.</p></article>
@@ -71,7 +85,7 @@
 
 <section class="sec how" id="how">
   <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">How it works</div><h2>Three steps. <span class="grad">Anywhere in the world.</span></h2></div>
+    <div class="sec-head reveal"><span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4.5" y="1" width="15" height="22" rx="3.6"/><path fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M8.4 12.2l2.6 2.6 4.7-5.2"/></svg></span>How it works</span><h2>Three steps. <span class="grad">Anywhere in the world.</span></h2></div>
     <div class="steps3">
       <div class="step reveal"><h3>Set up before you travel</h3><p>Download the app, register your face and add your trusted contacts. It's free to start.</p></div>
       <div class="step reveal" style="transition-delay:.12s"><h3>Borrow any smartphone</h3><p>Ask a friend, a hotel or a fellow traveller. Visit myhomecall.com and tap Identify me.</p></div>
@@ -84,23 +98,23 @@
   <div class="blobs"><span></span><span></span><span></span></div>
   <div class="wrap split">
     <div class="reveal">
-      <div class="kicker">Location</div>
+      <span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 23s8.5-7.2 8.5-13.8a8.5 8.5 0 0 0-17 0C3.5 15.800 12 23 12 23zm0-10.600a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400z"/></svg></span>Location</span>
       <h2>Every message includes your <span class="w3">///</span>what3words location.</h2>
       <p>what3words gives every 3 metre square on Earth its own three word address, so it works in any country, on any continent. Your location is included in the message automatically.</p>
       <p>In a city you don't know, in a language you don't speak, your people know where to find you.</p>
     </div>
-    <div class="frame contain reveal" style="transition-delay:.12s;background:rgba(255,255,255,.06)"><img src="https://myhomecall.com/wp-content/uploads/2026/08/Group-92.png" alt="Every message includes your what3words location"></div>
+    <div class="reveal" style="transition-delay:.12s"><div class="frame contain tilt" style="background:rgba(255,255,255,.06)"><img src="https://myhomecall.com/wp-content/uploads/2026/08/Group-92.png" alt="Every message includes your what3words location"></div></div>
   </div>
 </section>
 
 <section class="sec">
   <div class="wrap split">
     <div class="reveal">
-      <div class="kicker">Safe by design</div>
+      <span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l9 3.8v6.5c0 5.5-3.9 9.5-9 10.7-5.1-1.2-9-5.2-9-10.7V5.3z"/><path fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M8 12l2.9 2.9L16 9.4"/></svg></span>Safe by design</span>
       <h2>Nothing left behind <span class="grad">on a borrowed phone.</span></h2>
       <ul class="ticks"><li>Your number is never shown on the borrowed device</li><li>Pre-written messages, so they can't be misused</li><li>Your face is your password, nothing to remember</li><li>No app to install on someone else's phone</li></ul>
     </div>
-    <div class="frame contain reveal" style="transition-delay:.12s"><img src="https://myhomecall.com/wp-content/uploads/2026/07/Frame-163.png" alt="My Home Call on a borrowed smartphone"></div>
+    <div class="reveal" style="transition-delay:.12s"><div class="frame contain tilt"><img src="https://myhomecall.com/wp-content/uploads/2026/07/Frame-163.png" alt="My Home Call on a borrowed smartphone"></div></div>
   </div>
 </section>
 

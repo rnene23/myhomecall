@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* Refreshing a page always starts at the top; links to a section and the Back button still work as normal */
+(function(){
+  var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(!n||n.type!=='reload')return;
+  history.scrollRestoration='manual';
+  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+  var moved=false,top=function(){if(!moved)scrollTo({top:0,left:0,behavior:'instant'})};
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,passive:true})});
+  document.addEventListener('DOMContentLoaded',top);
+  addEventListener('load',function(){top();requestAnimationFrame(top);setTimeout(top,150)});
+  addEventListener('pagehide',function(){history.scrollRestoration='auto'});
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Always a Way Home – Free for every child in the UK</title>
@@ -41,30 +55,42 @@
   <div class="blobs"><span></span><span></span><span></span></div>
   <div class="wrap phero-grid">
     <div>
-      <span class="eyebrow fade-up"><span class="dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3 15 3 8.8a4.8 4.8 0 0 1 9-2.3 4.8 4.8 0 0 1 9 2.3c0 6.2-9 11.7-9 11.7z"/></svg></span>Always a Way Home campaign</span>
-      <h1><span class="line"><span>Their plans change.</span></span><span class="line"><span class="grad">They can still reach you.</span></span></h1>
-      <p class="lede fade-up d2">Missed the bus? Finished training early? When your child needs to contact home, they can borrow a smartphone and connect with the trusted contact you've chosen.</p>
-      <p class="lede fade-up d2">No app to download, no password and no numbers to remember. Messaging, calling and what3words location sharing are <b>free for every child in the UK.</b></p>
+      <span class="eyebrow fade-up"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.5S2 15.8 2 8.8a5.5 5.5 0 0 1 10-3.2 5.5 5.5 0 0 1 10 3.2c0 7-10 12.7-10 12.7z"/></svg></span>Always a Way Home campaign</span>
+      <h1 class="h-long"><span class="line"><span>A way your child to</span></span><span class="line"><span>contact you <span class="grad">without</span></span></span><span class="line"><span class="grad">their own phone</span></span></h1>
+      <p class="lede fade-up d2">My Home Call lets a child reach a saved trusted contact from any smartphone, with just their name and face, with no app to download, no password and no numbers to remember.</p>
+      <p class="lede fade-up d2">Through our Always a Way Home campaign, messaging, calling and what3words location sharing are <b>free for every child in the UK.</b></p>
       <div class="ctas fade-up d3">
         <a class="btn" href="https://onelink.to/pdfqjc">Set up your child's free account<span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         <a class="btn ghost" href="#how">How it works<span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       </div>
     </div>
     <div class="fade-up d4" style="position:relative">
-      <div class="frame tilt" data-tone="natural"><img src="https://myhomecall.com/wp-content/uploads/2026/10/Father-on-a-reassuring-phone-call-2.png" alt="Parent receiving the call"></div>
-      <div class="chip-float tl"><span class="live"></span>Message from Ava</div>
+      <div class="frame tilt" data-tone="natural"><img class="pos-r" src="https://myhomecall.com/wp-content/uploads/2026/10/After-Training-A-Call-Home-1.png" alt="Boy calling home on a borrowed phone beside his coach after training"></div>
+      <div class="chip-float tl"><span class="live"></span>Calling Mum</div>
       <div class="chip-float br"><span class="w3">///</span>filled.count.soap</div>
     </div>
   </div>
 </section>
 
-<section class="sec">
-  <div class="wrap">
-    <h2 class="fill-text" style="font-size:clamp(30px,4.6vw,56px);text-align:center;max-width:980px;margin:0 auto">Any smartphone. <span class="g">Always a way home.</span> A flat battery, a forgotten charger, a lost phone or a phone free school day doesn't leave them stuck.</h2>
+<section class="phero phero-b">
+  <div class="wrap phero-grid">
+    <div class="reveal">
+      <h2>Their plans change. <span class="grad">They can still reach you.</span></h2>
+      <p class="lede">Missed the bus? Finished training early? When your child needs to contact home, they can borrow a smartphone and connect with the trusted contact you've chosen.</p>
+      <p class="lede">No app to download, no password and no numbers to remember. Messaging, calling and what3words location sharing are <b>free for every child in the UK.</b></p>
+    </div>
+    <div class="reveal" style="position:relative">
+      <div class="frame tilt" data-tone="natural"><img src="https://myhomecall.com/wp-content/uploads/2026/10/Father-on-a-reassuring-phone-call-2.png" alt="Parent receiving the call"></div>
+      <div class="chip-float tl"><span class="live"></span>Message from Ava</div>
+    </div>
   </div>
 </section>
 
-<section class="sec">
+<section class="sec say-cards">
+  <div class="wrap say reveal">
+    <h2>Any smartphone. Always a way home.</h2>
+    <p>A flat battery, a forgotten charger, a lost phone or a phone free school day doesn't leave them stuck.</p>
+  </div>
   <div class="wrap grid3" data-stagger>
     <article class="card tint center"><div class="gtile"><img src="https://myhomecall.com/wp-content/uploads/2026/06/Add-Contacts.svg" alt=""></div><div class="kicker" style="justify-content:center">Step 1</div><h3>One trusted contact, free</h3><p>You choose who your child can reach. One trusted contact is included at no cost.</p></article>
     <article class="card tint center"><div class="gtile"><img src="https://myhomecall.com/wp-content/uploads/2026/06/No-Phone_-No-Problem-1.svg" alt=""></div><div class="kicker" style="justify-content:center">Step 2</div><h3>No phone of their own needed</h3><p>They borrow any smartphone, or use a My Home Call kiosk at school.</p></article>
@@ -74,7 +100,7 @@
 
 <section class="sec how" id="how">
   <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">How it works</div><h2>Set up once. <span class="grad">Ready when it matters.</span></h2></div>
+    <div class="sec-head reveal"><span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4.5" y="1" width="15" height="22" rx="3.6"/><path fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M8.4 12.2l2.6 2.6 4.7-5.2"/></svg></span>How it works</span><h2>Set up once. <span class="grad">Ready when it matters.</span></h2></div>
     <div class="steps3">
       <div class="step reveal"><h3>A parent sets it up</h3><p>Download My Home Call on your smartphone, create your child's profile and choose their trusted contact.</p></div>
       <div class="step reveal" style="transition-delay:.12s"><h3>The child checks in</h3><p>On a borrowed smartphone or a school kiosk, they enter their name and a quick face scan confirms it's them.</p></div>
@@ -85,9 +111,9 @@
 
 <section class="sec">
   <div class="wrap split">
-    <div class="frame reveal" data-tone="natural"><img data-parallax src="https://myhomecall.com/wp-content/uploads/2026/10/Father-and-daughter-setting-up-a-smartphone-3.png" alt="Parent and child setting up on a smartphone"></div>
+    <div class="reveal"><div class="frame tilt" data-tone="natural"><img data-parallax src="https://myhomecall.com/wp-content/uploads/2026/10/Father-and-daughter-setting-up-a-smartphone-3.png" alt="Parent and child setting up on a smartphone"></div></div>
     <div class="reveal" style="transition-delay:.12s">
-      <div class="kicker">Get started</div>
+      <span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.6 12.6C9.6 6.4 14 2 22 2c0 8-4.4 12.4-10.6 13.4z"/><path d="M8.6 7.8H6.2L2 12.4h5.4zM16.2 15.4v2.4L11.6 22v-5.4zM6.2 15C3.4 15.8 2 22 2 22s6.2-1.4 7-4.2z"/><circle cx="15.8" cy="8.2" r="2.1" fill="var(--mint)"/></svg></span>Get started</span>
       <h2>Set up your child's <span class="grad">free account.</span></h2>
       <p>Download My Home Call on your smartphone, create your child's profile and choose their trusted contact. You manage the account, with one trusted contact included free.</p>
       <p><b>Your child doesn't need their own phone or the app.</b></p>
@@ -98,7 +124,7 @@
 
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">Trust and safety</div><h2>Built around your <span class="grad">child's privacy.</span></h2><p>Free for every child, and protected at every step.</p></div>
+    <div class="sec-head reveal"><span class="eyebrow sec-tag"><span class="dot"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l9 3.8v6.5c0 5.5-3.9 9.5-9 10.7-5.1-1.2-9-5.2-9-10.7V5.3z"/><path fill="none" stroke="var(--mint)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M8 12l2.9 2.9L16 9.4"/></svg></span>Trust and safety</span><h2>Built around your <span class="grad">child's privacy.</span></h2><p>Free for every child, and protected at every step.</p></div>
     <div class="grid3" data-stagger>
       <article class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h6.5"/><path d="M3 16l4.5-4.5a2 2 0 0 1 2.8 0L14 15M15 8h.01M16.5 16.5l5 5M21.5 16.5l-5 5"/></svg></div><h3>No photos stored</h3><p>The facial image is never stored. It's converted to an encrypted code and the original is deleted.</p></article>
       <article class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h8M17 7h4M3 17h4M13 17h8"/><circle cx="14" cy="7" r="3"/><circle cx="10" cy="17" r="3"/></svg></div><h3>You stay in control</h3><p>You choose and manage who is on their list. Nobody can use My Home Call to reach in to your child.</p></article>
@@ -118,15 +144,6 @@
       <details><summary>How does it work in a phone free school?<span class="pm">+</span></summary><p class="ans">Your child uses a My Home Call kiosk rather than a phone. They enter their name, a quick facial scan confirms who they are, and they choose a trusted contact and a short pre-written message, which is sent by text. School kiosks are for messaging only. We are the sole data controller, and the school holds none of your child's details.</p></details>
       <details><summary>How is my child's data protected?<span class="pm">+</span></summary><p class="ans">The facial image is never stored. No message history is ever saved. Your child's details are held securely in the cloud, never on the device they use. We refresh the account and your consent once a year, and if you close the account or do not renew, the encrypted code is permanently deleted within 30 days. Compliant with UK GDPR.</p></details>
     </div>
-  </div>
-</section>
-
-<section class="wrap cta-sec">
-  <div class="cta reveal">
-    <div class="blobs"><span></span><span></span><span></span></div>
-    <h2>Free for every child. <span class="grad">Always a way home.</span></h2>
-    <p>Set it up today, practise it together, and they'll always have a way to reach you.</p>
-    <a class="btn yellow" href="https://onelink.to/pdfqjc">Set up your child's free account<span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
 </section>
 </main>
