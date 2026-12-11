@@ -1472,3 +1472,23 @@ form[data-demo] input:not([type=checkbox]),form[data-demo] select{height:48px;mi
 .marquee{margin-block:0;padding-block:var(--sec)}
 :is(.sec,.phero) .wrap>div>:last-child:is(p,ul){margin-bottom:0}
 .phero>.wrap>.lede:last-child{margin-bottom:0}
+
+/* Your phone card: flat phone shown whole, not cropped */
+.duo-dead{--s:.8;min-height:0;margin:24px 0 0;overflow:visible;border-radius:0;display:grid;place-items:center}
+.duo-dead .phone{position:relative;left:auto;top:auto;transform:scale(var(--s));transform-origin:50% 50%;margin:calc(540px*(var(--s) - 1)/2) calc(270px*(var(--s) - 1)/2)}
+.duo-dead .screen{padding-bottom:0}
+.duo-dead .screen::after{display:none}
+@media (max-width:1180px){.duo-dead{--s:.76;margin:22px 0 0}}
+@media (max-width:980px){
+  .duo-off{display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto auto 1fr;column-gap:28px}
+  .duo-off .duo-h{grid-row:2}.duo-off>p{grid-row:3}
+  .duo-dead{--s:.56;grid-column:2;grid-row:1/-1;height:auto;margin:0 44px 0 0}
+  .duo-dead .screen{align-content:center;padding:0}
+}
+@media (max-width:640px){
+  .duo-off{display:flex}
+  .duo-dead{--s:.62;margin:22px 0 4px}
+}
+
+/* Demo ticks: soft teal circle, teal tick */
+.duo-ticks li::before{background-color:rgba(22,182,164,.24)}
