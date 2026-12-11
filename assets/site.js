@@ -261,3 +261,30 @@
   }
   show(0);
 })();
+
+/* Always a Way Home: numbered steps fill one after another, like the homepage steps */
+(() => {
+  const list = document.querySelector('.ins');
+  if (!list) return;
+  const steps = [...list.children], D = 5000;
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window)) { steps.forEach(s => s.classList.add('done')); return; }
+  let cur = 0, timer, running = false;
+  const play = k => {
+    clearTimeout(timer);
+    steps.forEach((s, i) => { s.classList.remove('play'); s.classList.toggle('done', i < k); s.classList.toggle('on', i === k); });
+    void list.offsetWidth; // restart the fill
+    cur = k;
+    steps[k].classList.add('play');
+    timer = setTimeout(() => {
+      steps[k].classList.replace('play', 'done');
+      timer = setTimeout(() => play((k + 1) % steps.length), k === steps.length - 1 ? 1400 : 250);
+    }, D);
+  };
+  list.classList.add('relay');
+  steps[0].classList.add('on');
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !running) { running = true; play(cur); }
+    else if (!e.isIntersecting && running) { running = false; clearTimeout(timer); }
+  }, { threshold: .25 }).observe(list);
+  steps.forEach((s, k) => s.addEventListener('mouseenter', () => { if (running && !(k === cur && s.classList.contains('play'))) play(k); }));
+})();

@@ -14,12 +14,18 @@
 
     <div class="stage">
       <div class="stage-inner" id="stage">
-        <div class="showcase" role="img" aria-label="Illustrative demo with a fictional user: on a borrowed phone, a user enters their name, scans their face, sends a message to a trusted contact, then calls them.">
-          <div class="side">
-            <h4>Your phone</h4>
+        <div class="duo" role="img" aria-label="Illustrative demo with a fictional user: on a borrowed phone, a user enters their name, scans their face, sends a message to a trusted contact, then calls them.">
+          <div class="duo-card duo-off">
+            <div class="duo-h"><span>{{icon:mobileOff}}</span><h4>Your phone</h4></div>
             <p>Out of charge, lost or left at home.</p>
-            <div class="bat"><div class="battery"><i></i></div><b style="font-size:14px">0%</b></div>
-            <div class="steps-track" style="margin-top:26px">
+            <div class="duo-dead"><div class="phone"><i class="hw a"></i><i class="hw u"></i><i class="hw d"></i><i class="hw p"></i><div class="screen"><div class="battery"><i></i></div>0%</div></div></div>
+          </div>
+
+          <div class="duo-card duo-on">
+            <div class="duo-txt">
+              <div class="duo-h"><span>{{icon:mobileCheck}}</span><h4>Someone else's phone</h4></div>
+              <p>Visit <b>myhomecall.com</b> on any borrowed smartphone and tap <b>Identify me</b>.</p>
+            <div class="steps-track">
             <ul class="steps-list" id="demoSteps">
               <li class="on"><span class="n">1</span>Enter your name</li>
               <li><span class="n">2</span>Scan your face</li>
@@ -28,7 +34,7 @@
             </ul>
             <div class="progress v" aria-hidden="true"><i id="demoBar"></i></div>
             </div>
-          </div>
+            </div>
 
           <div class="phone pd"><i class="hw a"></i><i class="hw u"></i><i class="hw d"></i><i class="hw p"></i>
             <div class="screen">
@@ -108,24 +114,15 @@
             </div>
           </div>
 
-          <div class="side right">
-            <h4>Someone else's phone</h4>
-            <p>Visit <b>myhomecall.com</b> on any borrowed smartphone and tap <b>Identify me</b>.</p>
-            <div class="bat"><span class="live"></span><b style="font-size:14px">Any smartphone with internet</b></div>
-            <ul class="steps-list checks" style="margin-top:26px">
-              <li><span class="n">✓</span>No app to download</li>
-              <li><span class="n">✓</span>No numbers to remember</li>
-              <li><span class="n">✓</span>Nothing saved on the phone</li>
+            <ul class="ticks duo-ticks">
+              <li>No app to download</li>
+              <li>No numbers to remember</li>
+              <li>Reach your trusted contact</li>
             </ul>
           </div>
         </div>
       </div>
     </div>
-    <ul class="trust reveal" aria-label="Highlights">
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>No numbers to remember</li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Use a borrowed smartphone</li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 016-6h2a6 6 0 016 6v1M16 4.2a4 4 0 010 7.6M18.5 14.6A6 6 0 0122 20v1"/></svg>Reach your trusted contact</li>
-    </ul>
   </div>
 </section>
 
