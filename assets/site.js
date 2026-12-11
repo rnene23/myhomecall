@@ -111,11 +111,12 @@
   if (heroEl) {
     /* odd positions (1st, 3rd, 5th...) are the ones phones show */
     const MSGS = [
-      ["Calling Mum\u2026"], ["Calling Uncle\u2026"], ["I\u2019m safe, flat battery", "r"], ["dots"],
+      ["Come and pick me up"], ["Calling Uncle\u2026"], ["Stay where you are", "r"], ["dots"],
       ["<b>///</b> index.home.raft"], ["<b>///</b> filled.count.soap"], ["dots"], ["Calling Dad\u2026"],
       ["\u2713 Delivered", "r"], ["Message from Sam"], ["dots", "r"], ["On my way"],
-      ["Stay where you are"], ["dots", "r"], ["I\u2019ll be there in a few minutes"], ["Calling Sister\u2026"],
+      ["I lost my phone, but I\u2019m fine"], ["dots", "r"], ["I\u2019ll be there in a few minutes"], ["Calling Sister\u2026"],
       ["Where are you?"], ["Calling Brother\u2026"], ["Calling Friends\u2026"],
+      ["I\u2019m safe, flat battery", "r"], ["Calling Mum\u2026"],
     ];
     const RISE = 34; /* one shared speed, evenly staggered, so bubbles never overlap */
     const box = document.createElement("div");
@@ -171,7 +172,7 @@
   const demo = $("#demoSteps"), ph = $(".phone.pd");
   if (demo && ph) {
     const ps = $$(".ps", ph), lis = $$("li", demo), bar = $("#demoBar"), typed = $("#typed");
-    const NAME = "John Doe", DUR = [4200, 3600, 2600, 4800, 3600, 3800, 3600], STEP = [0, 1, 2, 2, 2, 3, 3], TOT = DUR.reduce((x, y) => x + y);
+    const NAME = "Alex Taylor", DUR = [4200, 3600, 2600, 4800, 3600, 3800, 3600], STEP = [0, 1, 2, 2, 2, 3, 3], TOT = DUR.reduce((x, y) => x + y);
     const q = sel => ph.querySelector(sel);
     const tap = el => { el.classList.remove("tapped"); void el.offsetWidth; el.classList.add("tapped"); };
     let cur = 0, start = 0, timers = [];

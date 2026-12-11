@@ -381,8 +381,6 @@ footer > .wrap{width:auto;padding-inline:48px}
 /* numbered steps row */
 .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative;counter-reset:st}
 .steps3.four{grid-template-columns:repeat(4,1fr)}
-.steps3::before{content:"";position:absolute;top:38px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,var(--teal),var(--aqua));transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease) .2s;z-index:0}
-.steps3.in::before{transform:scaleX(1)}
 .step{position:relative;z-index:1;background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow);counter-increment:st}
 .step::before{content:counter(st,decimal-leading-zero);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(180deg,#0E3D44,var(--ink));color:#fff;font-weight:600;font-size:15px;margin-bottom:18px;box-shadow:0 10px 30px -8px rgba(6,40,35,.55),inset 0 1px 0 rgba(255,255,255,.15)}
 .step h3{font-size:20px;margin-bottom:8px}
@@ -459,7 +457,6 @@ footer > .wrap{width:auto;padding-inline:48px}
   .split.rev > :first-child{order:0}
   .grid3,.steps3,.steps3.four,.stats{grid-template-columns:1fr}
   .grid4,.plans4{grid-template-columns:1fr 1fr}
-  .steps3::before{display:none}
   .tilt{transform:none}
   .dark-sec{border-radius:28px;margin-inline:8px}
 }
@@ -691,6 +688,7 @@ footer::after,.cta::after{width:360px;height:360px;right:-100px;bottom:-200px;ba
 .cam{position:relative;flex:1;background:radial-gradient(ellipse at 50% 42%,#1D3236,#050C0D 72%);display:grid;place-items:center;overflow:hidden}
 .oval{position:relative;width:128px;height:168px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px rgba(74,216,197,.55),0 0 0 400px rgba(0,0,0,.45);margin-top:-22px}
 .oval svg{width:100%;height:100%;display:block}
+.oval .who-face{position:absolute;width:142px;max-width:none;height:auto;left:-7px;top:2px}
 .sline{position:absolute;left:0;right:0;height:2px;top:10%;background:var(--aqua);box-shadow:0 0 12px 2px var(--aqua);animation:scan 1.3s ease-in-out infinite alternate}
 .spin{position:absolute;bottom:12px;left:0;right:0;display:grid;justify-items:center;gap:5px;font-size:9.5px;color:#E6EEEE;transition:opacity .3s}
 .spin i{width:16px;height:16px;border-radius:50%;border:2px dashed #fff;animation:spin 1.4s linear infinite}
@@ -1179,12 +1177,12 @@ button.btn{justify-self:start}
 .play .ph.friend{animation:hvIn 5s var(--ease) both}
 .play .hv-go{animation:hvGo 5s var(--ease) both}
 .play .hv-id{animation:idState 5s both}
-.play .hv-name span{animation:hvType 5s steps(8,end) both}
+.play .hv-name span{animation:hvType 5s steps(11,end) both}
 .play .hv-btn{animation:hvTap 5s both}
 @keyframes hvDim{0%,10%{opacity:1}20%,100%{opacity:.8}}
 @keyframes hvGo{0%,8%{opacity:0;transform:scale(.4)}15%{opacity:1;transform:scale(1.12)}19%,100%{opacity:1;transform:none}}
 @keyframes hvIn{0%,10%{opacity:0;transform:translateX(34px)}23%,100%{opacity:1;transform:none}}
-@keyframes hvType{0%,27%{max-width:0}45%,100%{max-width:44px}}
+@keyframes hvType{0%,27%{max-width:0}45%,100%{max-width:56px}}
 @keyframes hvTap{0%,50%{transform:none;box-shadow:0 0 0 0 rgba(247,201,72,.6)}54%{transform:scale(.93);box-shadow:0 0 0 0 rgba(247,201,72,.6)}61%,100%{transform:none;box-shadow:0 0 0 4px rgba(247,201,72,0)}}
 .ph-scr::before{text-align:left}
 .hv-name span{height:10px;line-height:10px}
@@ -1328,9 +1326,7 @@ main.glass [data-tone=fresh]::before{background:linear-gradient(160deg,rgba(205,
 .say p{max-width:960px;margin:20px auto 0;text-align:center;color:var(--muted);font-size:clamp(17px,1.7vw,18px);line-height:1.6;text-wrap:balance}
 @media (max-width:980px){.say p{max-width:560px}}
 .say{margin-bottom:48px}
-.say-cards .card p{text-wrap:balance}
 @media (max-width:560px){.say{margin-bottom:36px}}
-.say-cards .card .kicker::before{display:none}
 /* Section titles: one badge style everywhere */
 .sec-tag{margin-bottom:18px}
 .kicker::before{display:none}
@@ -1368,11 +1364,13 @@ main.glass .band .wf-pics{overflow:visible;background:none;box-shadow:none}
 .ins-note .hd img{width:18px;height:18px;border-radius:5px;background:var(--ink);padding:2px;object-fit:contain}
 .ins-note .hd em{margin-left:auto;font-style:normal}
 .ins-note b{display:block;font-size:13.5px;color:var(--ink)}
-.ins-map{display:block;position:relative;height:84px;margin-top:8px;border-radius:12px;background:linear-gradient(28deg,transparent 46%,#fff 46% 52%,transparent 52%),linear-gradient(112deg,transparent 40%,#fff 40% 45%,transparent 45%),linear-gradient(90deg,transparent 72%,#fff 72% 76%,transparent 76%),#BFEDE1}
-.ins-map i{position:absolute;left:50%;top:16px;width:20px;height:20px;margin-left:-10px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:radial-gradient(circle,#fff 0 3px,#E5383B 3.6px)}
+.ins-map{display:block;position:relative;height:74px;margin-top:8px;border-radius:12px;background:linear-gradient(28deg,transparent 46%,#fff 46% 52%,transparent 52%),linear-gradient(112deg,transparent 40%,#fff 40% 45%,transparent 45%),linear-gradient(90deg,transparent 72%,#fff 72% 76%,transparent 76%),#BFEDE1}
+.ins-map i{position:absolute;left:50%;top:24px;width:20px;height:20px;margin-left:-10px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:radial-gradient(circle,#fff 0 3px,#E5383B 3.6px)}
 /* result card */
 .ins-pop{position:absolute;z-index:3;left:50%;bottom:42px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 30px -12px rgba(6,40,35,.45);white-space:nowrap;text-align:left}
-.a1 .ins-pop{bottom:74px;width:218px}
+.a1 .ins-pop{bottom:84px;width:198px}
+.a2 .ins-pop{bottom:24px}
+.a3 .ins-pop{bottom:24px;width:202px;padding-right:8px}
 .ins-pop b{display:block;font-size:14px;line-height:1.3;color:var(--ink)}
 .ins-pop small{display:block;font-size:12px;line-height:1.3;color:var(--muted)}
 .ins-pop u{text-decoration:none;color:#E11F26;margin-right:3px}
@@ -1401,9 +1399,9 @@ main.glass .band .wf-pics{overflow:visible;background:none;box-shadow:none}
   .ins-bar{display:none}
 }
 @media (prefers-reduced-motion:reduce){.ins-art .sline{animation:none;top:50%}}
-/* Ava's face, cropped from the father and daughter photo */
-.ins-pic img{width:323px;left:-78px;top:-43px}
-.ins-art .oval img{width:533px;left:-131px;top:-58px}
+/* the child's face on the first two phones */
+.ins-pic img{width:158px;left:-34px;top:-1px}
+.ins-art .oval img{width:255px;left:-56.5px;top:0}
 
 /* Free for every child, and giving back */
 .give{padding:72px 56px 56px;border-radius:36px;border:1px solid #C9EFE5;background:radial-gradient(60% 80% at 85% 0%,rgba(154,245,226,.55),transparent 70%),linear-gradient(160deg,#CFF7EE,#E6FBF5)}
@@ -1492,3 +1490,29 @@ form[data-demo] input:not([type=checkbox]),form[data-demo] select{height:48px;mi
 
 /* Demo ticks: soft teal circle, teal tick */
 .duo-ticks li::before{background-color:rgba(22,182,164,.24)}
+
+/* Always a Way Home: three photos, each with a small label */
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tri-pic{position:relative;height:340px;border-radius:30px;overflow:hidden;box-shadow:0 30px 50px -30px rgba(6,40,35,.5)}
+.tri-pic img{width:100%;height:100%;object-fit:cover}
+.tri-chip{padding:10px 16px 10px 10px;white-space:nowrap}
+.tri-chip>span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--teal-2)}
+.tri-chip>.m{background:var(--yellow);color:var(--ink);font-size:13px;font-weight:700}
+.tri-chip svg{width:15px;height:15px}
+.tri>:nth-child(2) .tri-chip{animation-delay:-1s}
+.tri>:nth-child(3) .tri-chip{animation-delay:-3s}
+.tri-chip em{padding:4px 9px;border-radius:99px;background:var(--mint);color:var(--teal-2);font:700 12px/1.3 Inter,sans-serif}
+.tri-chip u{text-decoration:none;color:#E11F26;margin-right:3px}
+.tri-tx{padding:24px 6px 0}
+.tri-tx h3{font-size:24px;letter-spacing:-.02em;margin-bottom:8px;text-wrap:balance}
+.tri-tx p{margin:0;color:var(--muted);font-size:16px;text-wrap:pretty}
+@media (max-width:1180px){.tri-pic{height:300px}.tri-tx h3{font-size:21px}}
+@media (max-width:980px){.tri{grid-template-columns:1fr;gap:28px}.tri>article{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.tri-tx{padding:0}.tri-tx h3{font-size:24px}}
+@media (max-width:640px){.tri{gap:36px}.tri>article{display:block}.tri-pic{height:320px;border-radius:26px}.tri-tx{padding:20px 4px 0}}
+
+/* Always a Way Home: get started and the three steps in one section */
+.setup-head{max-width:960px}
+.setup-head h2,.setup-head p{text-wrap:balance}
+.setup-head b{color:var(--ink);font-weight:600}
+.setup-cta{display:flex;justify-content:center;margin-top:48px}
+@media (max-width:560px){.setup-cta{margin-top:40px}}

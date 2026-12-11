@@ -264,7 +264,7 @@ const stepsBlock = key => {
         <div class="hv"><div class="ph mine"><div class="ph-scr"><span class="batt"><i></i></span><small>0%</small></div></div><span class="hv-lab m">Your phone</span></div>
         <span class="hv-go">${ico('<path d="M5 12h14M13 6l6 6-6 6"/>')}</span>
         <div class="hv"><div class="ph friend"><div class="ph-scr">
-          <div class="hv-id"><div class="hv-url">${icon('lock')}myhomecall.com</div><em>MY HOME CALL</em><strong>Who are you?</strong><div class="hv-name"><span>John Doe</span></div><div class="hv-btn">Identify me</div></div>
+          <div class="hv-id"><div class="hv-url">${icon('lock')}myhomecall.com</div><em>MY HOME CALL</em><strong>Who are you?</strong><div class="hv-name"><span>Alex Taylor</span></div><div class="hv-btn">Identify me</div></div>
           <div class="st st-face">${dotFace()}<span class="matched">${tick}Matched</span></div>
         </div></div><span class="hv-lab">Any smartphone</span></div>
       </div>`,
