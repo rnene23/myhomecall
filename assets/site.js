@@ -111,10 +111,11 @@
   if (heroEl) {
     /* odd positions (1st, 3rd, 5th...) are the ones phones show */
     const MSGS = [
-      ["Calling Mum\u2026"], ["dots"], ["I\u2019m safe, flat battery", "r"], ["Calling Uncle\u2026"],
-      ["<b>///</b> filled.count.soap"], ["\u2713 Seen", "r"], ["Calling Dad\u2026"], ["Message from Sam"],
-      ["\u2713 Delivered", "r"], ["Calling Brother\u2026"], ["dots"], ["dots", "r"], ["Calling Sister\u2026"],
-      ["<b>///</b> index.home.raft"], ["On my way"], ["dots", "r"], ["Calling Friends\u2026"],
+      ["Calling Mum\u2026"], ["Calling Uncle\u2026"], ["I\u2019m safe, flat battery", "r"], ["dots"],
+      ["<b>///</b> index.home.raft"], ["<b>///</b> filled.count.soap"], ["dots"], ["Calling Dad\u2026"],
+      ["\u2713 Delivered", "r"], ["Message from Sam"], ["dots", "r"], ["On my way"],
+      ["Stay where you are"], ["dots", "r"], ["I\u2019ll be there in a few minutes"], ["Calling Sister\u2026"],
+      ["Where are you?"], ["Calling Brother\u2026"], ["Calling Friends\u2026"],
     ];
     const RISE = 34; /* one shared speed, evenly staggered, so bubbles never overlap */
     const box = document.createElement("div");

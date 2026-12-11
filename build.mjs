@@ -59,7 +59,7 @@ const header = (active, file) => {
     </ul></nav>
     <div class="actions">
       <a class="dl" href="${APP}">Download free</a>
-      <a class="idme" href="${IDME}"><img src="${IMG}/themes/myhomecall/images/myhomecall-logo-mobile.png" alt=""><span class="t"><b>Identify Me</b></span>${arrow(18)}</a>
+      <a class="idme" href="${IDME}"><img src="${IMG}/themes/myhomecall/images/myhomecall-logo-mobile.png" alt=""><span class="t"><b>Identify Me</b></span></a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
