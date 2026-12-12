@@ -242,14 +242,15 @@ END FAQ -->
       <h2>Want to know <span class="grad">more?</span></h2>
       <p>Fill in the form and we'll contact you as soon as possible.</p>
     </div>
-    <form class="reveal" style="transition-delay:.12s" data-demo>
-      <div class="row2"><label>First name<input required></label><label>Last name<input required></label></div>
-      <div class="row2"><label>Email<input type="email" required></label><label>Phone<input type="tel"></label></div>
+    <form class="reveal" style="transition-delay:.12s" data-w3f novalidate>
+      <input type="hidden" name="access_key" value="72c99817-aeb4-47d3-bbf6-2b470a917eaa"><input type="hidden" name="from_name" value="My Home Call website"><input type="hidden" name="page" value="Homepage"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row2"><label>First name<input name="first_name" required></label><label>Last name<input name="last_name" required></label></div>
+      <div class="row2"><label>Email<input type="email" name="email" required></label><label>Phone<input type="tel" name="phone"></label></div>
       <label>What's your enquiry about?
-        <select><option>General enquiry</option><option>Business &amp; partnerships</option><option>Schools &amp; education</option><option>App support</option><option>Media &amp; press</option><option>Something else</option></select>
+        <select name="enquiry"><option>General enquiry</option><option>Business &amp; partnerships</option><option>Schools &amp; education</option><option>App support</option><option>Media &amp; press</option><option>Something else</option></select>
       </label>
-      <label>Message<textarea rows="4"></textarea></label>
-      <label class="consent"><input type="checkbox" required>I consent to my data being stored in line with the Privacy Policy</label>
+      <label>Message<textarea name="message" rows="4"></textarea></label>
+      <label class="consent"><input type="checkbox" name="consent" value="Yes" required>I consent to my data being stored in line with the Privacy Policy</label>
       <button class="btn" type="submit">Send message<span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
     </form>
   </div>

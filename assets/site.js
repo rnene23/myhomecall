@@ -100,11 +100,33 @@
   $$('[data-count]').forEach(el => cio.observe(el));
 
   /* ---------- contact forms (demo only) ---------- */
-  $$('form[data-demo]').forEach(f => f.addEventListener('submit', e => {
-    e.preventDefault();
-    const b = $('button[type=submit]', f);
-    b.firstChild.textContent = "Thanks, we'll be in touch ";
-  }));
+  /* ---------- enquiry forms: sent to the team's inbox by Web3Forms ---------- */
+  $$('form[data-w3f]').forEach(f => {
+    const b = $('button[type=submit]', f), label = b.firstChild, orig = label.textContent;
+    const note = document.createElement('p'); note.className = 'form-note'; note.setAttribute('role', 'status'); f.append(note);
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!f.reportValidity()) return;
+      if (f.botcheck.checked) return;
+      const d = new FormData(f);
+      d.set('name', (d.get('first_name') + ' ' + d.get('last_name')).trim());
+      d.set('subject', 'New enquiry from myhomecall.com: ' + (d.get('enquiry') || 'General enquiry') + ' (' + d.get('page') + ')');
+      d.delete('botcheck');
+      b.disabled = true; label.textContent = 'Sending\u2026 '; note.textContent = ''; note.className = 'form-note';
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: d });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.success) throw new Error(j.message || r.status);
+        f.reset(); label.textContent = 'Message sent ';
+        note.textContent = "Thanks, your message has been sent. We'll be in touch soon."; note.classList.add('ok');
+        setTimeout(() => { label.textContent = orig; b.disabled = false; }, 6000);
+      } catch (err) {
+        label.textContent = orig; b.disabled = false;
+        note.innerHTML = 'Sorry, your message didn\u2019t send. Please try again, or call us on <a href="tel:03339998788">0333 999 8788</a>.';
+        note.classList.add('err');
+      }
+    });
+  });
 
   /* ---------- homepage hero: message bubbles drifting upward ---------- */
   const heroEl = $(".hero");
@@ -288,4 +310,50 @@
     else if (!e.isIntersecting && running) { running = false; clearTimeout(timer); }
   }, { threshold: .25 }).observe(list);
   steps.forEach((s, k) => s.addEventListener('mouseenter', () => { if (running && !(k === cur && s.classList.contains('play'))) play(k); }));
+})();
+
+/* ---------- chat assistant (set answers from the FAQs, no AI service yet) ---------- */
+(() => {
+  const logo = "https://myhomecall.com/wp-content/themes/myhomecall/images/myhomecall-logo-mobile.png";
+  const ava = `<span class="cb-ava"><img src="${logo}" alt=""><i class="cb-dot"></i></span>`;
+  const KB = [
+    [/free|cost|price|pay|plan|£|cheap/i, 'Every child in the UK gets a free account with one trusted contact. Paid plans start at £5.95 a year if you want more contacts. <a href="plans-family-packs.html">See plans &amp; pricing</a>.'],
+    [/how.*work|what is|explain|about/i, 'Your child borrows any smartphone (or uses a school kiosk), goes to myhomecall.com, enters their name and a quick face scan confirms it\'s them. They can then call or message their trusted contact, with their what3words location. <a href="how-it-works.html">How it works</a>'],
+    [/face|scan|photo|data|privacy|safe|gdpr|stor/i, 'The facial image is never stored. It\'s turned into an encrypted code and the original is deleted. No message history is saved. We\'re compliant with UK GDPR.'],
+    [/phone|app|download|need/i, 'No. Your child doesn\'t need their own phone or the app. Only the parent downloads My Home Call to set up the account.'],
+    [/school|kiosk|locker/i, 'In phone free schools, pupils use a My Home Call kiosk to message home. <a href="phone-free-school-solution.html">See the school solution</a>.'],
+    [/contact|person|human|call|number|talk|help/i, 'You can reach the team on <a href="tel:03339998788">0333 999 8788</a>, on WhatsApp, or through the <a href="contact.html">contact form</a>.'],
+    [/\b(hi|hello|hey)\b/i, 'Hi! Ask me anything about My Home Call.']
+  ];
+  const CHIPS = ["Is it really free?", "How does it work?", "Does my child need a phone?", "Talk to a person"];
+  const root = document.createElement("div");
+  root.innerHTML = `
+    <button class="cb-launch" type="button" aria-label="Open chat" aria-expanded="false">${ava}<span class="l">Ask us anything</span></button>
+    <section class="cb-panel" role="dialog" aria-label="My Home Call assistant">
+      <div class="cb-head">${ava}<span><b>My Home Call assistant</b><small><i></i>Usually replies instantly</small></span><button class="cb-x" type="button" aria-label="Close chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="cb-log" aria-live="polite"></div>
+      <div class="cb-chips">${CHIPS.map(c => `<button type="button">${c}</button>`).join("")}</div>
+      <form class="cb-form"><input type="text" placeholder="Type your question…" aria-label="Your question"><button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+      <div class="cb-foot">Automated assistant · for anything urgent, call us</div>
+    </section>`;
+  document.body.append(root);
+  const $c = s => root.querySelector(s), log = $c(".cb-log"), launch = $c(".cb-launch"), input = $c(".cb-form input");
+  const add = (t, who) => { const m = document.createElement("div"); m.className = "cb-m " + who; m.innerHTML = t; log.append(m); log.scrollTop = log.scrollHeight; return m; };
+  const reply = q => {
+    add(q.replace(/[<&]/g, c => c === "<" ? "&lt;" : "&amp;"), "me"); $c(".cb-chips").style.display = "none";
+    const t = add('<span class="cb-typing"><i></i><i></i><i></i></span>', "bot"); t.style.padding = "0";
+    const hit = KB.find(([re]) => re.test(q));
+    setTimeout(() => { t.style.padding = ""; t.innerHTML = hit ? hit[1] : 'Good question. I\'m not sure about that one yet. The team can help on <a href="tel:03339998788">0333 999 8788</a> or via the <a href="contact.html">contact form</a>.'; log.scrollTop = log.scrollHeight; }, 900);
+  };
+  let started = false;
+  const open = v => {
+    document.body.classList.toggle("cb-open", v); launch.setAttribute("aria-expanded", v);
+    if (v && !started) { started = true; add("Hi! I'm the My Home Call assistant. Ask me about plans, how it works or keeping your child connected.", "bot"); }
+    if (v) setTimeout(() => input.focus({ preventScroll: true }), 300); else launch.focus({ preventScroll: true });
+  };
+  launch.onclick = () => open(true);
+  $c(".cb-x").onclick = () => open(false);
+  $c(".cb-chips").onclick = e => { const b = e.target.closest("button"); if (b) reply(b.textContent); };
+  $c(".cb-form").onsubmit = e => { e.preventDefault(); if (input.value.trim()) { reply(input.value.trim()); input.value = ""; } };
+  addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("cb-open")) open(false); });
 })();

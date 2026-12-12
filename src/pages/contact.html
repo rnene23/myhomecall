@@ -12,15 +12,16 @@
         <a href="https://wa.me/447486875288"><span class="ico" style="margin:0;width:40px;height:40px">{{icon:chat}}</span>WhatsApp us</a>
       </div>
     </div>
-    <form class="fade-up d3" data-demo>
-      <div class="row2"><label>First name<input required autocomplete="given-name"></label><label>Last name<input required autocomplete="family-name"></label></div>
-      <div class="row2"><label>Email<input type="email" required autocomplete="email"></label><label>Phone<input type="tel" autocomplete="tel"></label></div>
-      <label>Organisation (optional)<input autocomplete="organization"></label>
+    <form class="fade-up d3" data-w3f novalidate>
+      <input type="hidden" name="access_key" value="72c99817-aeb4-47d3-bbf6-2b470a917eaa"><input type="hidden" name="from_name" value="My Home Call website"><input type="hidden" name="page" value="Contact page"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row2"><label>First name<input name="first_name" required autocomplete="given-name"></label><label>Last name<input name="last_name" required autocomplete="family-name"></label></div>
+      <div class="row2"><label>Email<input type="email" name="email" required autocomplete="email"></label><label>Phone<input type="tel" name="phone" autocomplete="tel"></label></div>
+      <label>Organisation (optional)<input name="organisation" autocomplete="organization"></label>
       <label>What's your enquiry about?
-        <select><option>General enquiry</option><option>Business &amp; partnerships</option><option>Schools &amp; education</option><option>App support</option><option>Media &amp; press</option><option>Something else</option></select>
+        <select name="enquiry"><option>General enquiry</option><option>Business &amp; partnerships</option><option>Schools &amp; education</option><option>App support</option><option>Media &amp; press</option><option>Something else</option></select>
       </label>
-      <label>Message<textarea rows="5"></textarea></label>
-      <label class="consent"><input type="checkbox" required>I consent to my data being stored in line with the <a href="https://myhomecall.com/privacy-policy/" style="text-decoration:underline">Privacy Policy</a></label>
+      <label>Message<textarea name="message" rows="5"></textarea></label>
+      <label class="consent"><input type="checkbox" name="consent" value="Yes" required>I consent to my data being stored in line with the <a href="https://myhomecall.com/privacy-policy/" style="text-decoration:underline">Privacy Policy</a></label>
       <button class="btn" type="submit">Send message {{arrow}}</button>
     </form>
   </div>
