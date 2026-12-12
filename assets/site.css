@@ -1577,9 +1577,10 @@ form[data-demo] input:not([type=checkbox]),form[data-demo] select{height:48px;mi
 
 /* Phone Free Schools: everyday moments glide past in two rows */
 .mq{overflow:hidden;width:min(1160px,100% - 32px);margin-inline:auto}
-.mq-row{overflow:hidden;padding:8px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq-row{overflow:hidden;padding:10px 0 28px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .mq-track{list-style:none;margin:0;padding:0;display:flex;gap:14px;width:max-content;animation:mqMove 40s linear infinite}
 .mq-row.rev .mq-track{animation-direction:reverse;animation-duration:46s}
+.mq-row+.mq-row{margin-top:-24px}
 .mq:hover .mq-track{animation-play-state:paused}
 .mq-track li{display:flex;align-items:center;gap:12px;padding:10px 22px 10px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 26px -18px rgba(6,40,35,.4);font-size:16px;font-weight:600;color:var(--ink);white-space:nowrap}
 .mq-ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--teal-2)}
@@ -1617,7 +1618,8 @@ form .btn:disabled{opacity:.75;cursor:progress}
   .ins-v h3{font-size:20px;margin-top:8px}
   .ins-v .ins-tx{font-size:15px}
   .mq-track{gap:10px}
-  .mq-row{padding:5px 0}
+  .mq-row{padding:8px 0 24px}
+  .mq-row+.mq-row{margin-top:-22px}
   .mq-track li{font-size:14px;padding:7px 16px 7px 7px;gap:10px}
   .mq-ic{width:32px;height:32px}
   .mq-ic svg{width:17px;height:17px}
