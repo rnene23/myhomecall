@@ -1625,3 +1625,20 @@ form .btn:disabled{opacity:.75;cursor:progress}
   .mq-ic svg{width:17px;height:17px}
   .cb-panel{border-radius:20px}
 }
+
+/* chat: start over button */
+.cb-new{margin-left:auto;width:32px;height:32px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:rgba(205,250,241,.12);color:#E3F3EF}
+.cb-new[hidden]{display:none}
+.cb-new:hover{background:rgba(205,250,241,.2);color:#fff}
+.cb-new:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+.cb-new:not([hidden]) + .cb-x{margin-left:-2px} /* header gap is 12px, so this leaves 10px */
+
+/* chat: tappable answers and the message summary */
+.cb-opts{display:flex;flex-wrap:wrap;gap:6px;max-width:92%;animation:cbIn .35s var(--ease) both}
+.cb-opts button{border:1px solid #BFE9DF;background:#fff;color:var(--teal-2);font:600 12.5px Inter,sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer}
+.cb-opts button:hover{background:var(--mint)}
+.cb-opts button:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+.cb-sum{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0;padding:10px 12px;border-radius:12px;background:#F2FBF8;border:1px solid var(--line);font-size:13px}
+.cb-sum dt{color:var(--muted);font-weight:600}
+.cb-sum dd{margin:0;color:var(--ink);overflow-wrap:anywhere;white-space:pre-wrap}
+@media (prefers-reduced-motion:reduce){.cb-opts{animation:none}}

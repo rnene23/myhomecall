@@ -322,37 +322,129 @@
     [/face|scan|photo|data|privacy|safe|gdpr|stor/i, 'The facial image is never stored. It\'s turned into an encrypted code and the original is deleted. No message history is saved. We\'re compliant with UK GDPR.'],
     [/phone|app|download|need/i, 'No. Your child doesn\'t need their own phone or the app. Only the parent downloads My Home Call to set up the account.'],
     [/school|kiosk|locker/i, 'In phone free schools, pupils use a My Home Call kiosk to message home. <a href="phone-free-school-solution.html">See the school solution</a>.'],
-    [/contact|person|human|call|number|talk|help/i, 'You can reach the team on <a href="tel:03339998788">0333 999 8788</a>, on WhatsApp, or through the <a href="contact.html">contact form</a>.'],
+    [/call|number|whatsapp|help/i, 'You can call the team on <a href="tel:03339998788">0333 999 8788</a> or message us on WhatsApp. I can also pass a message to them right here.', ["Send the team a message"]],
     [/\b(hi|hello|hey)\b/i, 'Hi! Ask me anything about My Home Call.']
   ];
   const CHIPS = ["Is it really free?", "How does it work?", "Does my child need a phone?", "Talk to a person"];
   const root = document.createElement("div");
   root.innerHTML = `
     <button class="cb-launch" type="button" aria-label="Open chat" aria-expanded="false">${ava}<span class="l">Ask us anything</span></button>
-    <section class="cb-panel" role="dialog" aria-label="My Home Call assistant">
-      <div class="cb-head">${ava}<span><b>My Home Call assistant</b><small><i></i>Usually replies instantly</small></span><button class="cb-x" type="button" aria-label="Close chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <section class="cb-panel" role="dialog" aria-label="Ask Callie, your AI assistant">
+      <div class="cb-head">${ava}<span><b>Ask Callie</b><small>Your AI assistant</small></span><button class="cb-new" type="button" aria-label="Start over" title="Start over" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button><button class="cb-x" type="button" aria-label="Close chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <div class="cb-log" aria-live="polite"></div>
       <div class="cb-chips">${CHIPS.map(c => `<button type="button">${c}</button>`).join("")}</div>
-      <form class="cb-form"><input type="text" placeholder="Type your question…" aria-label="Your question"><button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+      <form class="cb-form" novalidate><input type="text" placeholder="Type your question…" aria-label="Your question"><button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
       <div class="cb-foot">Automated assistant · for anything urgent, call us</div>
     </section>`;
   document.body.append(root);
   const $c = s => root.querySelector(s), log = $c(".cb-log"), launch = $c(".cb-launch"), input = $c(".cb-form input");
   const add = (t, who) => { const m = document.createElement("div"); m.className = "cb-m " + who; m.innerHTML = t; log.append(m); log.scrollTop = log.scrollHeight; return m; };
-  const reply = q => {
-    add(q.replace(/[<&]/g, c => c === "<" ? "&lt;" : "&amp;"), "me"); $c(".cb-chips").style.display = "none";
-    const t = add('<span class="cb-typing"><i></i><i></i><i></i></span>', "bot"); t.style.padding = "0";
-    const hit = KB.find(([re]) => re.test(q));
-    setTimeout(() => { t.style.padding = ""; t.innerHTML = hit ? hit[1] : 'Good question. I\'m not sure about that one yet. The team can help on <a href="tel:03339998788">0333 999 8788</a> or via the <a href="contact.html">contact form</a>.'; log.scrollTop = log.scrollHeight; }, 900);
+  const esc = s => String(s).replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" })[c]);
+  let gen = 0; /* bumps on "start over" so replies still on their way are dropped */
+  /* bot message with a short typing pause, optionally followed by tappable options */
+  const bot = (html, opts, wait = 800) => {
+    const g = gen, t = add('<span class="cb-typing"><i></i><i></i><i></i></span>', "bot"); t.style.padding = "0";
+    setTimeout(() => {
+      if (g !== gen) return t.remove();
+      t.style.padding = ""; t.innerHTML = html;
+      if (opts && opts.length) {
+        const row = document.createElement("div"); row.className = "cb-opts";
+        row.innerHTML = opts.map(o => '<button type="button">' + esc(o) + "</button>").join("");
+        row.onclick = e => { const btn = e.target.closest("button"); if (btn) { row.remove(); reply(btn.textContent); } };
+        log.append(row);
+      }
+      log.scrollTop = log.scrollHeight;
+    }, wait);
   };
+  const setInput = (ph = "Type your question\u2026", type = "text", ac = "off") => { input.placeholder = ph; input.type = type; input.autocomplete = ac; };
+
+  /* ---- send a message to the team, one question at a time (same details as the contact form) ---- */
+  const ENQ = ["General enquiry", "Business & partnerships", "Schools & education", "App support", "Media & press", "Something else"];
+  const STEPS = [
+    { k: "first_name", ask: () => "Happy to pass a message to the team. It only takes a minute.<br>What's your <b>first name</b>?", ph: "Your first name", ac: "given-name", ok: v => v.length > 0 },
+    { k: "last_name", ask: d => "Thanks, " + esc(d.first_name) + ". And your <b>last name</b>?", ph: "Your last name", ac: "family-name", ok: v => v.length > 0 },
+    { k: "email", ask: () => "What's the best <b>email address</b> to reach you?", ph: "you@example.com", type: "email", ac: "email", ok: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), err: "That doesn't look like an email address. Could you check it?" },
+    { k: "phone", ask: () => "And your <b>phone number</b>?", ph: "Your phone number", type: "tel", ac: "tel", ok: v => /^[+()\d\s-]+$/.test(v) && v.replace(/\D/g, "").length >= 7, err: "Please enter a phone number with at least 7 digits." },
+    { k: "organisation", ask: () => "Which <b>organisation</b> are you with? This one is optional.", ph: "Organisation (optional)", ac: "organization", opts: ["Skip"], ok: () => true, map: v => /^skip$/i.test(v) ? "" : v },
+    { k: "enquiry", ask: () => "What's your <b>enquiry</b> about?", ph: "Choose an option above", opts: ENQ, ok: v => ENQ.some(o => o.toLowerCase() === v.toLowerCase()), map: v => ENQ.find(o => o.toLowerCase() === v.toLowerCase()), err: "Please choose one of these options." },
+    { k: "message", ask: () => "Thanks. What would you like to <b>tell us</b>?", ph: "Your message", ok: v => v.length > 1, err: "Please add a short message for the team." },
+    { k: "consent", ask: () => 'Last thing: do you consent to your details being stored in line with our <a href="https://myhomecall.com/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>, so the team can reply?', ph: "Choose an option above", opts: ["Yes, I consent", "No"], ok: v => /^(yes|y|i consent|i agree|agree)/i.test(v), err: "No problem. We can only send your message if you agree, as we need to store your details to reply. You can also call us on <a href=\"tel:03339998788\">0333 999 8788</a>." }
+  ];
+  let flow = null;
+  const askStep = (again) => {
+    const s = STEPS[flow.i];
+    setInput(s.ph, s.type, s.ac || "off");
+    bot(again ? s.err : s.ask(flow.d), s.opts);
+  };
+  const summary = () => {
+    const d = flow.d, row = (l, v) => "<dt>" + l + "</dt><dd>" + (v ? esc(v) : "\u2014") + "</dd>";
+    setInput("Choose an option above");
+    bot("Here's your message:<dl class=\"cb-sum\">" + row("Name", d.first_name + " " + d.last_name) + row("Email", d.email) + row("Phone", d.phone) +
+      (d.organisation ? row("Organisation", d.organisation) : "") + row("Enquiry", d.enquiry) + row("Message", d.message) + "</dl>Shall I send it?", ["Send message", "Start again"]);
+  };
+  const send = async () => {
+    const d = flow.d, g = gen; flow = null; setInput();
+    const t = add('<span class="cb-typing"><i></i><i></i><i></i></span>', "bot"); t.style.padding = "0";
+    const f = new FormData();
+    f.set("access_key", "72c99817-aeb4-47d3-bbf6-2b470a917eaa");
+    f.set("from_name", "My Home Call website");
+    f.set("page", "Chat assistant");
+    ["first_name", "last_name", "email", "phone", "organisation", "enquiry", "message"].forEach(k => f.set(k, d[k] || ""));
+    f.set("consent", "Yes");
+    f.set("name", (d.first_name + " " + d.last_name).trim());
+    f.set("subject", "New enquiry from myhomecall.com: " + d.enquiry + " (Chat assistant)");
+    let ok = false;
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body: f });
+      const j = await res.json().catch(() => ({}));
+      ok = res.ok && j.success;
+    } catch (e) { ok = false; }
+    if (g !== gen) return t.remove();
+    t.style.padding = "";
+    if (ok) t.innerHTML = "Thanks, " + esc(d.first_name) + ". Your message has been sent and the team will be in touch soon. Anything else I can help with?";
+    else { t.innerHTML = 'Sorry, your message didn\u2019t send. Please try again, or call us on <a href="tel:03339998788">0333 999 8788</a>.'; flow = { i: STEPS.length, d }; summary(); }
+    log.scrollTop = log.scrollHeight;
+  };
+  const startFlow = () => { flow = { i: 0, d: {} }; askStep(); };
+  const flowStep = q => {
+    if (flow.i >= STEPS.length) { /* at the summary */
+      if (/^send/i.test(q)) return send();
+      if (/^start again/i.test(q)) return startFlow();
+      return bot("Tap <b>Send message</b> to send it, or <b>Start again</b> to change something.", ["Send message", "Start again"]);
+    }
+    const s = STEPS[flow.i];
+    if (s.k === "consent" && !s.ok(q)) return bot(s.err, s.opts);
+    if (!s.ok(q)) return askStep(true);
+    flow.d[s.k] = s.map ? s.map(q) : q;
+    flow.i++;
+    flow.i < STEPS.length ? askStep() : summary();
+  };
+
+  const reply = q => {
+    add(esc(q), "me"); $c(".cb-chips").style.display = "none"; $c(".cb-new").hidden = false;
+    log.querySelectorAll(".cb-opts").forEach(o => o.remove());
+    if (flow) return flowStep(q.trim());
+    if (/person|human|talk|speak|team|contact|enquir|get in touch|send.*message/i.test(q)) return startFlow();
+    const hit = KB.find(([re]) => re.test(q));
+    if (hit) bot(hit[1], hit[2], 900);
+    else bot("Good question. I'm not sure about that one yet. The team can help on <a href=\"tel:03339998788\">0333 999 8788</a>, or I can pass a message to them.", ["Send the team a message"], 900);
+  };
+  const GREET = "Hi! I'm Callie, your My Home Call assistant. Ask me about plans, how it works or keeping your child connected.";
   let started = false;
   const open = v => {
     document.body.classList.toggle("cb-open", v); launch.setAttribute("aria-expanded", v);
-    if (v && !started) { started = true; add("Hi! I'm the My Home Call assistant. Ask me about plans, how it works or keeping your child connected.", "bot"); }
+    if (v && !started) { started = true; add(GREET, "bot"); }
     if (v) setTimeout(() => input.focus({ preventScroll: true }), 300); else launch.focus({ preventScroll: true });
   };
   launch.onclick = () => open(true);
   $c(".cb-x").onclick = () => open(false);
+  /* start over: back to the greeting and the quick questions */
+  $c(".cb-new").onclick = () => {
+    gen++; log.innerHTML = ""; add(GREET, "bot");
+    $c(".cb-chips").style.display = ""; $c(".cb-new").hidden = true;
+    gen++; flow = null; setInput();
+    input.value = ""; input.focus({ preventScroll: true });
+  };
   $c(".cb-chips").onclick = e => { const b = e.target.closest("button"); if (b) reply(b.textContent); };
   $c(".cb-form").onsubmit = e => { e.preventDefault(); if (input.value.trim()) { reply(input.value.trim()); input.value = ""; } };
   addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("cb-open")) open(false); });
